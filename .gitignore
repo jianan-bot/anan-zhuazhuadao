@@ -1,0 +1,31 @@
+# 公开源码仓库不包含版权歌曲（若本地有 assets/山水之间.m4a 会被忽略）
+# 大文件与本地过程资料不进 GitHub 仓库（可编辑 .blend 与打包 ZIP 保留在本地完整版）
+*.blend
+*.blend1
+*.zip
+*.gif
+*.m4a
+*.mp3
+*.wav
+# 过程截图与旧报告
+验证截图/
+!验证截图/family-test-results.json
+!验证截图/mengke-test-results.json
+!验证截图/gait-test-results.json
+!验证截图/test-results.json
+# 本地运行的发布记录（含部署细节，不必公开）
+*发布记录*.json
+.DS_Store
+*.log
+
+# 解压出来的旧本地包目录、样稿与过程文档
+安安的爪爪岛-*/
+造型表演样稿/
+码头动作样稿.html
+执行清单.md
+步态执行清单.md
+步态精修最终交付报告.md
+六场景实机预览*.jpg
+环境精修前后对照.jpg
+视频参考与本轮对照.jpg
+视频参考与精修交付对照.jpg

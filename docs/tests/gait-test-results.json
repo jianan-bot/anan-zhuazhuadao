@@ -1,0 +1,441 @@
+{
+  "checks": [
+    {
+      "name": "cover visible",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "song loads and waits for play",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "song starts after PLAY",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "music panel fit",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "nursery replaces song",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "nursery keeps scheduling notes",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "off stops both",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "song can play again",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "repeated nursery choice schedules notes and pauses song (not an overlap audio measurement)",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "choice persists without autoplay",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "saved nursery starts on PLAY",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "tier 0",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "tier 1",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "tier 2",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "wrong stays on first question",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "10 question completion",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "six toys",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "purchase recorded",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "five pets for feeding",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "feeding persisted",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "five pet cards",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "music panel fits and no overflow 320",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "no horizontal overflow kitchen 320",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "no horizontal overflow shop 320",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "no horizontal overflow tree 320",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "no horizontal overflow fish 320",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "music panel fits and no overflow 430",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "no horizontal overflow kitchen 430",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "no horizontal overflow shop 430",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "no horizontal overflow tree 430",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "no horizontal overflow fish 430",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "environment active on fish only 320",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "clean background and actors loaded 320",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "wave actual frame changes 320",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "wave settles to idle 320",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "dog wag actual frame 320",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "fish hit targets unobstructed 320",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "screen exit cancels 320",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "environment active on fish only 390",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "clean background and actors loaded 390",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "wave actual frame changes 390",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "wave settles to idle 390",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "dog wag actual frame 390",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "fish hit targets unobstructed 390",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "screen exit cancels 390",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "environment active on fish only 430",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "clean background and actors loaded 430",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "wave actual frame changes 430",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "wave settles to idle 430",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "dog wag actual frame 430",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "fish hit targets unobstructed 430",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "screen exit cancels 430",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "rapid repeats only one actor timer",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "old callbacks do not return after rapid screens",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "reduced motion static and clickable",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "simulated hidden visibility event cancels animation",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "wrong answer gentle pose and no question advance",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "correct answer happy and wag",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "duplicate correct clicks only advance once",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "dog feeding actual animated closeup",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "feed duplicate reward guarded",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "close dialog cancels feeding",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "old feed close cannot close new cooking dialog",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "file URL plays decoded action frame without fetch",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "map labels use projection plus documented offsets",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "map labels do not overlap each other",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "water effects reduced motion stops CSS animation",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "water effects hidden lifecycle",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "delayed image load callback discarded after exit",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "gait decoded frame and root available",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "repeated gait clicks do not restart epoch",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "answer wag queues instead of teleporting",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "midroute reduced motion holds actual pose",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "resume continues from held root not home",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "gait screen exit invalidates route and pending",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "gait moving hitbox matches frame projection 320",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "gait fish still hit-testable 320",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "gait moving hitbox matches frame projection 390",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "gait fish still hit-testable 390",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "gait moving hitbox matches frame projection 430",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "gait fish still hit-testable 430",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "gait simulated hidden cancels finite path",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "complete measured route returns home",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "actual capture covered approach wag return",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "loaded images",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "no runtime exceptions",
+      "passed": true,
+      "value": true
+    }
+  ],
+  "errors": [],
+  "browser": "Installed Google Chrome, headless, isolated temporary profile",
+  "sizes": [
+    "390x844",
+    "320x568",
+    "430x932"
+  ]
+}

@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>安安的爪爪岛 · 数学钓鱼</title>
+<meta name="author" content="迦南（jianan-bot）" />
+<meta name="description" content="安安的爪爪岛——迦南为 5 岁的女儿安安做的幼小衔接数学小游戏：一边玩一边学，加减法、凑十破十、小厨房、小商店、钓鱼码头、家长小屋现实小任务。" />
+<style>
+  :root{ --ink:#4a3a22; --cream:#fff8e8; --line:#f0d79f; }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ height:100%; margin:0; }
+  body{ font-family:ui-rounded,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; color:var(--ink); background:#9eddff; overflow:hidden; user-select:none; }
+  button{ font:inherit; border:0; cursor:pointer; color:inherit; background:none; padding:0; }
+  #app{ position:relative; width:100%; height:100vh; height:100dvh; overflow:hidden; max-width:560px; margin:0 auto; box-shadow:0 0 0 1px rgba(0,0,0,.05), 0 0 60px rgba(0,60,90,.25); }
+  .screen{ position:absolute; inset:0; display:none; overflow:hidden; }
+  .screen.show{ display:block; }
+  .stage{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+
+  .hud{ position:absolute; top:0; left:0; right:0; z-index:30; display:flex; align-items:center; gap:8px; padding:12px 14px; pointer-events:none; }
+  .hud > *{ pointer-events:auto; }
+  .pill{ display:flex; align-items:center; gap:5px; background:var(--cream); border:2px solid var(--line); padding:6px 12px; border-radius:16px; font-weight:900; font-size:15px; box-shadow:0 3px 0 #e2c68a; white-space:nowrap; }
+  .icon-btn{ width:42px; height:42px; border-radius:50%; background:var(--cream); border:2px solid var(--line); display:grid; place-items:center; font-size:19px; box-shadow:0 3px 0 #e2c68a; }
+  .back-btn{ width:42px; height:42px; border-radius:50%; background:var(--cream); border:2px solid var(--line); font-size:24px; line-height:1; font-weight:900; color:#e2674a; box-shadow:0 3px 0 #e2c68a; display:grid; place-items:center; }
+  .spacer{ flex:1; }
+
+  /* 封面 */
+  .cover-ui{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:16px 12px 26px; pointer-events:none; }
+  .cover-ui > *{ pointer-events:auto; }
+  .logo-svg{ width:100%; max-width:430px; filter:drop-shadow(0 8px 0 rgba(160,110,40,.22)); }
+  .play-wrap{ display:flex; flex-direction:column; align-items:center; gap:12px; }
+  .play-btn{ display:flex; align-items:center; gap:12px; padding:14px 46px 14px 36px; border-radius:36px; background:linear-gradient(#ffe88a,#f8b62f); border:4px solid #fff; color:#8a4f0a; font-size:32px; font-weight:950; letter-spacing:3px; box-shadow:0 8px 0 #d98e16, 0 18px 26px rgba(60,40,10,.22); }
+  .play-btn:active{ transform:translateY(5px); box-shadow:0 3px 0 #d98e16; }
+  .play-tri{ font-size:22px; }
+  .cover-tip{ font-size:13px; font-weight:900; color:#fff; text-shadow:0 2px 4px rgba(40,80,40,.4); background:rgba(70,50,20,.35); padding:5px 14px; border-radius:14px; }
+
+  /* 地图 */
+  .place{ cursor:pointer; }
+  .place .burst{ transition:transform .15s; transform-box:fill-box; transform-origin:center; }
+  .place:active .burst{ transform:scale(.94); }
+  .map-welcome{ position:absolute; top:66px; left:50%; transform:translateX(-50%); background:var(--cream); border:2px solid var(--line); padding:5px 14px; border-radius:14px; font-weight:900; font-size:13px; color:#8a6a3a; box-shadow:0 3px 0 #e2c68a; white-space:nowrap; z-index:20; }
+
+  /* 钓鱼 */
+  .qwrap{ position:absolute; top:8px; left:0; right:0; z-index:20; display:flex; flex-direction:column; align-items:center; gap:8px; padding:0 14px; }
+  .qbar{ width:100%; display:flex; align-items:center; gap:8px; }
+  .qcard{ position:relative; background:var(--cream); border:4px solid #fff; border-radius:24px; box-shadow:0 7px 0 #e2c68a, 0 16px 28px rgba(30,60,50,.25); padding:6px 22px 8px; text-align:center; min-width:230px; }
+  .qhead{ display:flex; align-items:center; justify-content:center; gap:10px; font-weight:900; font-size:12px; color:#b4791f; }
+  .qhead .coins{ display:inline-flex; align-items:center; gap:4px; background:#fff1c9; border-radius:10px; padding:1px 8px; }
+  .qtext{ font-size:clamp(30px,9vw,44px); font-weight:950; color:#4a3a22; letter-spacing:2px; line-height:1.25; }
+  .qmark{ display:inline-block; min-width:1.1em; padding:0 8px; border-radius:12px; background:#c8f0ce; color:#2b8f48; }
+  .qmeta{ display:flex; align-items:center; justify-content:center; gap:8px; font-size:12px; font-weight:900; color:#b08b62; }
+  .dots{ display:inline-flex; gap:4px; }
+  .dots i{ width:8px; height:8px; border-radius:50%; background:#eadfce; }
+  .dots i.done{ background:#ffc53d; }
+  .dots i.cur{ background:#ff8a4c; transform:scale(1.3); }
+  .tier-row{ display:flex; gap:6px; }
+  .tier-btn{ padding:6px 13px; border-radius:13px; background:#fff8e8; border:2px solid var(--line); color:#8a6a3a; font-weight:900; font-size:13px; box-shadow:0 3px 0 #e2c68a; }
+  .tier-btn.active{ background:linear-gradient(#ffe88a,#f8b62f); border-color:#fff; color:#7a4408; box-shadow:0 3px 0 #d98e16; }
+
+  #fishScreen{ background:#55bed9; }
+  .fishing-bg{ object-fit:cover; object-position:center; pointer-events:none; }
+  #fishScreen .qwrap{ top:8px; gap:7px; }
+  #fishScreen .qcard{ padding:5px 18px 7px; }
+  .water{ position:absolute; left:0; right:0; top:52%; bottom:12%; overflow:hidden; }
+  .fish{ position:absolute; width:34%; max-width:160px; min-height:54px; }
+  .fish:focus-visible{ outline:3px solid #fff; outline-offset:4px; border-radius:24px; }
+  .fi{ position:relative; display:block; width:100%; transition:transform .15s; }
+  .fi img{ display:block; width:100%; aspect-ratio:1.6; object-fit:contain; pointer-events:none; filter:drop-shadow(0 6px 4px rgba(10,50,80,.28)); }
+  .fish-tip{ position:absolute; left:4%; right:4%; top:89%; text-align:center; color:#fff; font-size:14px; font-weight:900; text-shadow:0 2px 4px #226582; }
+  #fishScreen .hintrow{ bottom:8px; max-height:11%; overflow:auto; width:94%; font-size:17px; padding:6px 10px; }
+  .hintrow .apple{ display:inline-block; }
+  .tier-btn:disabled{ cursor:default; opacity:.65; }
+  @media (max-height:650px){
+    #fishScreen .qwrap{ top:4px; gap:4px; padding:0 10px; }
+    #fishScreen .qbar .back-btn,#fishScreen .qbar .icon-btn{ width:32px; height:32px; }
+    #fishScreen .qbar .pill{ padding:3px 9px; font-size:13px; }
+    #fishScreen .qcard{ min-width:220px; border-width:3px; padding:1px 12px 3px; border-radius:18px; box-shadow:0 4px 0 #e2c68a; }
+    #fishScreen .qtext{ font-size:25px; line-height:1.15; }
+    #fishScreen .qhead,#fishScreen .qmeta{ font-size:10px; }
+    #fishScreen .tier-btn{ font-size:11px; padding:4px 10px; }
+    #fishScreen .hintrow{ font-size:14px; bottom:5px; padding:3px 8px; }
+    #fishScreen .fish-tip{ font-size:12px; }
+  }
+  @media (prefers-reduced-motion:reduce){ .fish.floating .fi{ animation:none; } }
+  .fi .num{ position:absolute; left:50%; top:46%; transform:translate(-50%,-50%); min-width:42px; padding:1px 8px; border-radius:14px; background:#fffdf2; border:3px solid #fff; box-shadow:0 3px 6px rgba(0,0,0,.22); font-weight:950; font-size:22px; color:#e6523c; text-align:center; }
+  .fish.floating .fi{ animation:fishBob 1.9s ease-in-out infinite; }
+  @keyframes fishBob{ 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-8px) } }
+  .fish:active .fi{ transform:scale(.93); }
+  .fish.caught{ animation-play-state:paused; }
+  .fish.caught .fi{ animation:caughtPop .65s ease both; }
+  @keyframes caughtPop{ 0%{ transform:scale(1) } 40%{ transform:scale(1.25) rotate(-8deg) } 100%{ transform:scale(.2) translateY(-90px); opacity:0 } }
+  .fish.wrong .fi{ animation:shake .4s ease; }
+  @keyframes shake{ 25%{ transform:translateX(-8px) } 75%{ transform:translateX(8px) } }
+  .hintrow{ position:absolute; left:50%; transform:translateX(-50%); bottom:18px; z-index:15; background:var(--cream); border:3px solid #fff; border-radius:16px; padding:8px 14px; font-size:20px; line-height:1.25; box-shadow:0 5px 0 #e2c68a, 0 12px 20px rgba(30,60,50,.2); max-width:94%; text-align:center; display:none; }
+  .hintrow.show{ display:block; }
+  .hintrow .crossed{ opacity:.4; position:relative; }
+  .hintrow .crossed:after{ content:"✕"; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-size:14px; color:#e6523c; opacity:1; }
+  .toast{ position:absolute; left:50%; top:42%; transform:translate(-50%,-50%) scale(.6); z-index:40; font-size:32px; font-weight:950; color:#ffe06b; text-shadow:0 3px 0 #a5620a, 0 6px 14px rgba(0,0,0,.25); opacity:0; pointer-events:none; transition:transform .25s, opacity .25s; white-space:nowrap; }
+  .toast.show{ opacity:1; transform:translate(-50%,-50%) scale(1); }
+
+  /* 弹窗 */
+  .overlay{ position:absolute; inset:0; z-index:50; background:rgba(30,50,40,.42); display:none; place-items:center; padding:16px; }
+  .overlay.show{ display:grid; }
+  .dialog{ width:min(420px,94%); background:var(--cream); border:4px solid #fff; border-radius:28px; box-shadow:0 10px 0 #e2c68a, 0 24px 40px rgba(0,0,0,.25); padding:22px 18px; text-align:center; }
+  .dialog h2{ margin:0 0 6px; font-size:24px; }
+  .dialog p{ margin:6px 0; font-weight:800; color:#8a6a3a; line-height:1.6; }
+  .big-emoji{ font-size:56px; line-height:1.1; }
+  .btn-main{ margin-top:12px; padding:12px 30px; border-radius:20px; background:linear-gradient(#ffe88a,#f8b62f); border:3px solid #fff; color:#7a4a12; font-weight:950; font-size:20px; box-shadow:0 5px 0 #d98e16; }
+  .btn-main:active{ transform:translateY(3px); box-shadow:0 2px 0 #d98e16; }
+  .btn-sub{ margin-top:12px; padding:10px 22px; border-radius:16px; background:#fff; border:2px solid var(--line); color:#8a6a3a; font-weight:900; font-size:15px; box-shadow:0 3px 0 #e2c68a; }
+
+  /* 子页：厨房 / 商店 / 树屋 */
+  .sub-hud{ position:absolute; top:0; left:0; right:0; z-index:30; display:flex; align-items:center; gap:8px; padding:12px 14px; }
+  .sub-hud h2{ margin:0; background:var(--cream); border:2px solid var(--line); border-radius:16px; padding:5px 14px; font-size:16px; box-shadow:0 3px 0 #e2c68a; }
+  .sheet{ position:absolute; left:0; right:0; bottom:0; max-height:66%; overflow-y:auto; padding:16px 14px 22px; background:linear-gradient(rgba(255,248,232,0), rgba(255,248,232,.96) 30px); }
+  .dish-list{ display:grid; gap:10px; }
+  .dish{ display:flex; align-items:center; gap:12px; padding:10px 14px; background:var(--cream); border:3px solid #fff; border-radius:22px; box-shadow:0 5px 0 #e2c68a, 0 10px 20px rgba(60,40,10,.15); text-align:left; }
+  .dish .d-emoji{ font-size:34px; width:44px; text-align:center; }
+  .dish .d-name{ font-weight:950; font-size:16px; }
+  .dish .d-desc{ font-size:12px; font-weight:800; color:#a08a6a; }
+  .dish .d-go{ margin-left:auto; padding:8px 14px; border-radius:16px; background:linear-gradient(#ffe88a,#f8b62f); border:2px solid #fff; font-weight:950; font-size:13px; color:#7a4408; box-shadow:0 3px 0 #d98e16; white-space:nowrap; }
+  .cook-box{ padding:18px 16px 20px; }
+  .pot{ font-size:70px; display:inline-block; line-height:1; }
+  .pot.cooking{ animation:potShake .45s ease-in-out infinite; }
+  @keyframes potShake{ 0%,100%{ transform:rotate(-4deg) } 50%{ transform:rotate(4deg) } }
+  .cook-bar{ width:min(320px,86%); height:22px; margin:14px auto 8px; border-radius:12px; background:#fff; border:3px solid var(--line); overflow:hidden; }
+  .cook-fill{ height:100%; width:0%; background:linear-gradient(90deg,#ffd24d,#ff9a3c); border-radius:8px; transition:width .15s linear; }
+  .cook-status{ font-weight:900; color:#a07a4a; font-size:14px; }
+  .pet-pick{ display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:12px; }
+  .pet-btn{ width:80px; padding:8px 4px 6px; border-radius:18px; background:#fffdf6; border:3px solid #fff; box-shadow:0 5px 0 #e2c68a; font-size:12px; font-weight:900; color:#8a6a3a; display:flex; flex-direction:column; align-items:center; gap:2px; }
+  .shop-grid{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; }
+  .toy{ background:var(--cream); border:3px solid #fff; border-radius:22px; box-shadow:0 5px 0 #e2c68a, 0 10px 18px rgba(60,40,10,.14); padding:10px 6px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:3px; }
+  .toy .t-emoji{ font-size:38px; line-height:1; }
+  .toy .t-name{ font-weight:950; font-size:13px; }
+  .toy .t-price{ font-weight:900; font-size:12px; color:#c98a1e; }
+  .toy button{ margin-top:4px; padding:6px 10px; border-radius:14px; background:linear-gradient(#ffe88a,#f8b62f); border:2px solid #fff; color:#7a4408; font-weight:950; font-size:12px; box-shadow:0 3px 0 #d98e16; }
+  .toy button:disabled{ background:#eee5d2; border-color:#fff; color:#a79b88; box-shadow:0 3px 0 #d3c9b5; }
+  .shop-note{ text-align:center; font-weight:900; color:#fff; text-shadow:0 2px 3px rgba(60,40,10,.35); font-size:13px; margin-bottom:8px; }
+  .tree-cards{ display:grid; gap:10px; }
+  .pet-card{ display:flex; align-items:center; gap:12px; background:var(--cream); border:3px solid #fff; border-radius:22px; box-shadow:0 5px 0 #e2c68a, 0 10px 18px rgba(60,40,10,.14); padding:9px 14px; }
+  .pet-card .pc-emoji{ width:48px; height:58px; flex:none; }
+  .pet-card .pc-info{ text-align:left; flex:1; }
+  .pet-card .pc-name{ font-weight:950; font-size:16px; }
+  .pet-card .pc-hearts{ font-size:13px; letter-spacing:1px; }
+  .pet-card .pc-gifts{ font-size:20px; min-height:24px; }
+  .tree-note{ margin:10px 0 0; padding:10px 14px; border-radius:16px; background:rgba(255,248,232,.92); border:2px solid var(--line); font-weight:800; color:#8a6a3a; font-size:12px; line-height:1.6; text-align:center; }
+
+  .confetti{ position:fixed; z-index:55; width:9px; height:14px; top:-16px; pointer-events:none; animation:fall 1.2s ease-in forwards; }
+  @keyframes fall{ to{ transform:translate(var(--x), 105vh) rotate(600deg); opacity:0; } }
+  @media (max-width: 400px){
+    .qtext{ font-size:28px; }
+    .play-btn{ font-size:27px; padding:12px 34px 12px 26px; }
+  }
+</style>
+<link rel="stylesheet" href="world.css">
+  <link rel="preload" as="image" href="assets/actions/anan-idle-00.png" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/actions/dog-idle-00.png" fetchpriority="high">
+</head>
+<body>
+
+
+<div id="app">
+
+  <!-- 封面 -->
+  <section id="cover" class="screen show">
+    <img class="stage scene-bg" src="assets/cover.png" alt="" draggable="false">
+    <div class="cover-ui">
+      <div style="width:100%;display:flex;justify-content:center;">
+        <h1 class="island-title"><small>安安的</small><br>爪爪岛</h1>
+      </div>
+      <div class="play-wrap">
+        <button class="play-btn" id="playBtn" type="button"><span class="play-tri">▶</span>PLAY</button>
+        <div class="cover-tip">小黑、小咪和萌可都在等你哦！</div>
+        <button class="about-link" id="aboutOpen" type="button" aria-haspopup="dialog" aria-controls="aboutPanel">📖 关于安安的爪爪岛与致谢</button>
+      </div>
+    </div>
+  </section>
+
+    <!-- 岛地图：等距浮空小岛 -->
+  <section id="mapScreen" class="screen">
+    <img class="stage scene-bg" src="assets/map.png" alt="" draggable="false"><button class="place map-place mengke-place" data-go="mengke" type="button">萌可乐园<span>进入 ›</span></button><button class="place map-place" data-go="kitchen" type="button" style="left:34.09%;top:40.74%">小厨房<span>进入 ›</span></button><button class="place map-place" data-go="shop" type="button" style="left:65.44%;top:46.8%">小商店<span>进入 ›</span></button><button class="place map-place" data-go="tree" type="button" style="left:65.44%;top:58.43%">树屋<span>进入 ›</span></button><button class="place map-place" data-go="fish" type="button" style="left:36.9%;top:71.92%">钓鱼码头<span>进入 ›</span></button>
+    <button class="place map-place parent-place" data-go="parent" type="button">家长小屋<span>兑换奖励 ›</span></button>
+    <div class="hud">
+      <div class="pill">🪙 <span id="coinMap">0</span></div>
+      <div class="pill">⭐ <span id="starMap">0</span></div>
+      <div class="spacer"></div>
+      <button class="icon-btn" id="soundMap" type="button" aria-label="声音">🔊</button>
+    </div>
+    <div class="map-welcome">欢迎来到安安的爪爪岛！</div>
+  </section>
+
+<!-- 数学钓鱼 -->
+  <section id="fishScreen" class="screen">
+    <img class="stage fishing-bg" src="assets/fishing-bg.png" width="900" height="1600" alt="" aria-hidden="true" draggable="false">
+    <div class="qwrap">
+      <div class="qbar">
+        <button class="back-btn" id="fishBack" type="button" aria-label="回岛">‹</button>
+        <div class="spacer"></div>
+        <div class="pill">🪙 <span id="coinFish">0</span></div>
+        <button class="icon-btn" id="hintBtn" type="button" aria-label="提示">💡</button>
+      </div>
+      <div class="qcard" id="qcard">
+        <div class="qhead"><span class="coins">🪙 +<span id="qGain">3</span></span><span id="qLevel">热身</span></div>
+        <div class="qtext" id="qtext">1 + 1 = <span class="qmark">?</span></div>
+        <div class="qmeta">第 <span id="qNo">1</span>/10 题 <span class="dots" id="dots"></span></div>
+      </div>
+      <div class="tier-row" id="tierRow">
+        <button class="tier-btn active" data-tier="0" type="button">10 以内</button>
+        <button class="tier-btn" data-tier="1" type="button">20 以内</button>
+        <button class="tier-btn" data-tier="2" type="button">100 以内</button>
+      </div>
+    </div>
+    <div class="water" id="water" role="group" aria-label="选择数字小鱼"></div>
+    <div class="fish-tip" id="fishTip">点一点数字小鱼 · 颜色不是答案线索</div>
+    <div class="hintrow" id="hintRow" aria-live="polite"></div>
+    <div class="toast" id="toast">+5 🪙</div>
+    <div class="overlay" id="fishDone">
+      <div class="dialog">
+        <img class="celebrate-art" src="assets/celebrate.png" alt="安安和小黑庆祝">
+        <h2>今天的钓鱼完成啦！</h2>
+        <p id="fishDoneText">你钓到了 10 条小鱼！</p>
+        <button class="btn-main" id="fishDoneBtn" type="button">回岛上看看</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 小厨房 -->
+  <section id="kitchenScreen" class="screen">
+    <img class="stage scene-bg" src="assets/kitchen.png" alt="" draggable="false">
+    <div class="sub-hud">
+      <button class="back-btn" data-back type="button" aria-label="回岛">‹</button>
+      <h2>🍲 小厨房</h2>
+      <div class="spacer"></div>
+      <div class="pill">🪙 <span class="coinShow">0</span></div>
+    </div>
+    <div class="sheet">
+      <div class="dish-list" id="dishList">
+        <button class="dish" data-dish="corn" type="button">
+          <img class="dish-art" src="assets/dish-corn.png" alt="">
+          <span><span class="d-name">蛤蜊玉米汤</span><br><span class="d-desc">热乎乎的，小狗最爱喝</span></span>
+          <span class="d-go">去做饭</span>
+        </button>
+        <button class="dish" data-dish="rice" type="button">
+          <img class="dish-art" src="assets/dish-rice.png" alt="">
+          <span><span class="d-name">蛋炒饭</span><br><span class="d-desc">香喷喷，小猫最爱吃</span></span>
+          <span class="d-go">去做饭</span>
+        </button>
+        <button class="dish" data-dish="noodle" type="button">
+          <img class="dish-art" src="assets/dish-noodle.png" alt="">
+          <span><span class="d-name">番茄鸡蛋面</span><br><span class="d-desc">呼噜呼噜，一大碗</span></span>
+          <span class="d-go">去做饭</span>
+        </button>
+        <button class="dish" data-dish="pudding" type="button">
+          <img class="dish-art" src="assets/dish-pudding.png" alt="">
+          <span><span class="d-name">爱心布丁</span><br><span class="d-desc">甜丝丝的，萌可最爱吃</span></span>
+          <span class="d-go">去做饭</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 商店 -->
+  <section id="shopScreen" class="screen">
+    <img class="stage scene-bg" src="assets/shop.png" alt="" draggable="false">
+    <div class="sub-hud">
+      <button class="back-btn" data-back type="button" aria-label="回岛">‹</button>
+      <h2>🛒 小商店</h2>
+      <div class="spacer"></div>
+      <div class="pill">🪙 <span class="coinShow">0</span></div>
+    </div>
+    <div class="sheet">
+      <div class="shop-note">钓鱼赚金币，给小黑和它的朋友买玩具吧！</div>
+      <div class="shop-grid" id="shopGrid"></div>
+    </div>
+  </section>
+
+  <!-- 树屋 -->
+  <section id="treeScreen" class="screen">
+    <img class="stage scene-bg" src="assets/tree.png" alt="" draggable="false">
+    <div class="sub-hud">
+      <button class="back-btn" data-back type="button" aria-label="回岛">‹</button>
+      <h2>🏡 树屋</h2>
+      <div class="spacer"></div>
+      <div class="pill">🪙 <span class="coinShow">0</span></div>
+    </div>
+    <div class="sheet">
+      <div class="tree-cards" id="treeCards"></div>
+      <div class="tree-note">🐾 答对一题就有金币，金币可以买玩具送给小动物。爱心萌可最爱吃爱心布丁啦！在树屋陪朋友读书、分享礼物吧。</div>
+    </div>
+  </section>
+
+  <!-- 关于《爪爪岛》公开版与致谢（含原作者猫的公开说明） -->
+  <div class="about-panel" id="aboutPanel" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="about-card">
+      <h2 id="aboutTitle">📖 关于安安的爪爪岛与致谢</h2>
+      <div class="about-body">
+        <p class="about-lead">这是<b>迦南（jianan-bot）</b>给女儿安安做的一座小岛，是站在两位创作者的肩上搭建的。</p>
+        <section>
+          <h3>🏝️ 安安的爪爪岛 · 迦南 出品</h3>
+          <p>为 5 岁的安安做的<b>幼小衔接数学小游戏</b>：平常贪玩坐不住，就让她一边玩一边学。加减法、凑十破十、小厨房、小商店、钓鱼码头、爱心萌可成长，还有「家长小屋」把现实里的小任务（刷牙、收玩具、读绘本）换成印章和小愿望。玩法以 10 以内、20 以内加减为主，有一档 100 以内挑战，不含乘除法。</p>
+          <p>本版源码与更新：<b>github.com/jianan-bot/anan-zhuazhuadao</b> <span class="about-tag">Fork 自猫的 Tangmao-lab</span></p>
+        </section>
+        <section>
+          <h3>🐾 《爪爪岛》· 猫（Tangmao-lab）</h3>
+          <blockquote>
+            「嘿，大家好，这里是猫。🐾<br>
+            《爪爪岛》的公开版源码已经整理好了，GitHub 仓库名称：<b>Tangmao-lab</b>，欢迎大家下载、学习、交流和二次创作，给自己的孩子打造一座独属于他们的小岛。<br>
+            ⚠️ 项目采用非商业许可，未经授权不得用于任何商业用途，请尊重原创。<br>
+            《爪爪岛》会是一个长期更新的项目。未来还会有新的宠物、新的故事、新的世界，以及更多有趣的学习方式。也欢迎大家在评论区许愿，说不定下一次更新，就有你的想法。<br>
+            她长大一点，我就把这个世界再做大一点。🌏」<br>
+            <span>—— 猫</span>
+          </blockquote>
+          <p>《爪爪岛》公开版源码仓库：<b>github.com/spw945-netizen/Tangmao-lab</b>（公开版 v0.9.0，commit <b>05f879f9</b>）。原项目原创代码与美术采用 <b>PolyForm Noncommercial 1.0.0</b> 非商业许可；本应用是按自家孩子喜好重做的「安安的爪爪岛」，属<b>非官方衍生版本</b>，与原作者无隶属或背书关系，也不用于任何商业用途。许可原文与第三方声明已随本游戏保存在 <b>assets/licenses/Tangmao-lab-LICENSE.txt</b> 与 <b>assets/licenses/Tangmao-lab-THIRD_PARTY_NOTICES.txt</b>。</p>
+        </section>
+        <section>
+          <h3>🐉 MathDragon Evolution · Moshow 郑锴</h3>
+          <p>萌可乐园的加减法出题、错题「凑十法 / 破十法 / 拆数法」讲解、每日打卡与成长星的思路改编自 <b>github.com/moshowgame/mathdragon-evolution</b>（commit 71be7db4，MIT License）。本项目只接入适合 6 岁的加减法内容，不含原项目的乘法、除法和方程，也未搬用其小火龙图形与 SVG。</p>
+        </section>
+        <section>
+          <h3>✨ 本版本的再创作</h3>
+          <p>三维场景、爱心萌可造型、人物与动作、家长小屋场景与人物、凑十破十动手练等均为本版本重新制作，原项目与 MathDragon 的图形素材均未搬用。愿你在这座小岛上，一边玩一边长大。</p>
+        </section>
+      </div>
+      <button class="btn-main" id="aboutClose" type="button">回去玩啦</button>
+    </div>
+  </div>
+
+  <!-- 萌可乐园：加减法成长 / 凑十破十讲解 -->
+  <section id="mengkeScreen" class="screen" aria-label="萌可乐园">
+    <img class="stage scene-bg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/mengke/mengke-valley.png" alt="" draggable="false">
+    <div class="mengke-stage" id="mengkeStage" aria-hidden="true">
+      <img id="mengkeHero" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="爱心萌可" draggable="false">
+    </div>
+    <div class="qwrap mk-wrap">
+      <div class="qbar">
+        <button class="back-btn" data-back type="button" aria-label="回岛">‹</button>
+        <div class="spacer"></div>
+        <div class="pill">⭐ <span id="mengkeStars">0</span></div>
+        <div class="pill">🪙 <span class="coinShow">0</span></div>
+      </div>
+      <div class="qcard mk-card">
+        <div class="qhead"><span id="mengkeLevelTag">10 以内</span><span class="coins">⭐ +<span id="mengkeProgress">0/3</span></span></div>
+        <div class="qtext" id="mengkeQuestion">1 + 1 = <span class="qmark">?</span></div>
+        <div class="qmeta"><span id="mengkeStageName">爱心萌可</span> · 第 <span id="mengkeNo">1</span> 题</div>
+      </div>
+      <div class="mk-tools">
+        <button class="tier-btn active" data-mk-tier="10" type="button">10 以内</button>
+        <button class="tier-btn" data-mk-tier="20" type="button">20 以内</button>
+        <span class="mk-growth" aria-live="polite"><img id="mengkeBadge" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><span id="mengkeNeed">还差 1 题<br>金夹萌可</span></span>
+      </div>
+      <div class="mk-modes" role="tablist" aria-label="选择玩法">
+        <button class="mk-mode active" data-mk-mode="quiz" type="button" role="tab" aria-selected="true">🍭 答一答</button>
+        <button class="mk-mode" data-mk-mode="make" type="button" role="tab" aria-selected="false">🧩 凑十</button>
+        <button class="mk-mode" data-mk-mode="break" type="button" role="tab" aria-selected="false">✂️ 破十</button>
+        <button class="mk-mode" data-mk-mode="report" type="button" role="tab" aria-selected="false">📊 小报告</button>
+      </div>
+    </div>
+    <div class="toast mk-toast" id="mengkeToastBig" aria-live="polite"></div>
+    <div class="mk-answers" id="mengkeAnswers" role="group" aria-label="选择答案"></div>
+    <!-- 凑十/破十：十格阵与分步填空（动手版讲解） -->
+    <div class="mk-split" id="mengkeSplit" hidden>
+      <div class="sp-stage" id="mkSplitStage"></div>
+      <div class="sp-options" id="mkSplitOptions"></div>
+    </div>
+    <div class="mk-giveup">
+      <button class="tier-btn" id="mengkeShow" type="button">看看怎么算</button>
+      <button class="tier-btn" id="mengkeRedo" type="button" hidden>再练错题</button>
+      <button class="tier-btn mk-magic-btn" id="mengkeMagic" type="button" hidden>✨ 魔法 ×<span id="mengkeMagicN">0</span></button>
+      <button class="tier-btn" id="mengkeHome" type="button" hidden>🧩 回玩法</button>
+    </div>
+    <!-- 萌可的魔法粒子层 -->
+    <canvas class="mk-fx" id="mengkeFx" aria-hidden="true"></canvas>
+    <!-- 萌可的小报告：家长看进度，孩子看奖杯 -->
+    <div class="mk-report" id="mengkeReport" hidden>
+      <div class="mk-report-head"><h2>📊 萌可的小报告</h2><button class="pk-close" id="mengkeReportClose" type="button" aria-label="关闭">✕</button></div>
+      <div class="mk-report-body" id="mengkeReportBody"></div>
+    </div>
+    <div class="mk-lesson" id="mengkeLesson" role="dialog" aria-modal="true" aria-labelledby="mkLessonTitle">
+      <div class="mk-lesson-card">
+        <div class="mk-lesson-head"><img id="mengkeLessonPortrait" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><div><h2 id="mkLessonTitle">一起算一算</h2><p id="mkLessonIntro">慢慢来，萌可陪你一小步一小步想。</p></div></div>
+        <div class="mk-steps" id="mkSteps"></div>
+        <div class="mk-lesson-actions"><button class="btn-sub" id="mkExplainPrev" type="button">上一步</button><button class="btn-main" id="mkExplainNext" type="button">下一步</button><button class="btn-sub" id="mkExplainClose" type="button">自己再试一次</button></div>
+      </div>
+    </div>
+    <div class="overlay" id="mengkeDone">
+      <div class="dialog mk-done">
+        <img id="mengkeDoneArt" class="mk-done-art" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="长大的萌可">
+        <h2 id="mengkeDoneTitle">今天的萌可乐园完成啦！</h2>
+        <p id="mengkeDoneText"></p>
+        <div class="mk-done-stars" id="mengkeDoneStars" aria-label="本轮正确率"></div>
+        <button class="btn-main" id="mengkeDoneBtn" type="button">再种一颗小星星</button>
+        <button class="btn-sub" id="mengkeDoneBack" type="button">回岛</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 家长小屋：现实小任务 → 萌可印章 → 心愿兑换 -->
+  <section id="parentScreen" class="screen" aria-label="家长小屋">
+    <img class="stage scene-bg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/parent/parent-cottage.png" alt="" draggable="false">
+    <div class="sub-hud pt-hud">
+      <button class="back-btn" data-back type="button" aria-label="回岛">‹</button>
+      <h2>🏡 家长小屋</h2>
+      <div class="spacer"></div>
+      <div class="pill">🎟️ <span id="parentStamps">0</span></div>
+    </div>
+    <div class="pt-toast" id="ptToast" aria-live="polite"></div>
+    <div class="pt-sheet">
+      <div class="pt-tabs" role="tablist" aria-label="家长小屋">
+        <button class="pt-tab active" data-pt-tab="tasks" type="button" role="tab" aria-selected="true">🌱 今日小任务</button>
+        <button class="pt-tab" data-pt-tab="wishes" type="button" role="tab" aria-selected="false">🎁 心愿兑换</button>
+        <button class="pt-tab" data-pt-tab="grownup" type="button" role="tab" aria-selected="false">🔒 家长</button>
+      </div>
+      <div class="pt-body" id="ptBody"></div>
+    </div>
+  </section>
+
+  <!-- 音乐设置 -->
+  <button class="music-launch" id="musicBtn" type="button" aria-label="背景音乐" aria-haspopup="dialog" aria-controls="musicPanel" aria-expanded="false">🎵</button>
+  <div class="music-panel" id="musicPanel" role="dialog" aria-modal="true" aria-labelledby="musicTitle">
+    <div class="music-card">
+      <h2 id="musicTitle">🎵 背景音乐</h2>
+      <button class="music-option" data-music="mountain" type="button">山水之间<small>许嵩 · 歌曲（本地音频，需自备）</small></button>
+      <button class="music-option" data-music="nursery" type="button">英语儿歌<small>小星星 · 浏览器实时合成旋律</small></button>
+      <button class="music-option" data-music="off" type="button">关闭音乐<small>安静一会儿，答题音效照常</small></button>
+      <div class="music-status" id="musicStatus">点选一首喜欢的音乐吧。</div>
+      <div class="music-actions"><button id="musicClose" type="button">回去玩</button></div>
+    </div>
+  </div>
+  <audio id="bgmAudio" src="assets/山水之间.m4a" loop preload="metadata" playsinline></audio>
+
+  <!-- 做饭弹窗 -->
+  <div class="overlay" id="cookOverlay">
+    <div class="dialog cook-box">
+      <div class="pot" id="cookPot"><img src="assets/pot.png" alt="锅具"></div>
+      <h2 id="cookTitle">正在做饭…</h2>
+      <div class="cook-bar"><div class="cook-fill" id="cookFill"></div></div>
+      <div class="cook-status" id="cookStatus">咕嘟咕嘟…</div>
+      <div id="cookFeed" style="display:none;">
+        <p>做好啦！送给谁吃呢？</p>
+        <div class="pet-pick" id="petPick"></div>
+      </div>
+      <button class="btn-sub" id="cookClose" type="button">下次再做</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="assets/map-layout.js"></script>
+<script src="assets/mengke/manifest.js"></script>
+<script src="assets/mengke/math-engine.js"></script>
+<script src="environment.js"></script>
+<script src="mengke.js"></script>
+<script src="parent.js"></script>
+<script src="assets/actions/runtime-manifest.js"></script>
+<script src="actions.js"></script>
+<script src="assets/gait/manifest.js"></script>
+<script src="gait.js"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const DAY_KEY = 'zzd_fishing_art_v1';
+  const todayStr = (date = new Date()) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  const validTier = (tier) => Number.isInteger(tier) && tier >= 0 && tier <= 2;
+  const normalizeTier = (tier) => validTier(tier) ? tier : 0;
+  const DAILY_COIN_CAP = 60;
+
+  const defaults = {
+    coins: 0, stars: 0, toyOwned: [], gifts: { dog: [], cat: [], duck: [], rabbit: [], mengke: [] },
+    hearts: { dog: 3, cat: 3, duck: 3, rabbit: 3, mengke: 3 }, today: todayStr(), coinToday: 0, sound: true, lastTier: 0, music: 'mountain'
+  };
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(DAY_KEY) || '{}') || {}; } catch (_) { saved = {}; }
+  const state = Object.assign({}, defaults, saved);
+  ['gifts', 'hearts'].forEach((k) => { state[k] = Object.assign({}, defaults[k], state[k] || {}); });
+  window.__pawState = state;
+  window.__pawPersist = () => persist();
+  window.__pawRefreshHud = () => refreshHud();
+  window.__pawToast = function(msg,color){ document.querySelectorAll('.confetti').forEach(n=>n.remove()); const t = document.getElementById('ptToast'); if(!t) return; t.textContent=msg; t.style.color=color||'#ffe06b'; t.classList.add('show'); clearTimeout(window.__pawToastT); window.__pawToastT=setTimeout(()=>t.classList.remove('show'),1500); };
+  function refreshDailyQuota() {
+    const today = todayStr();
+    if (state.today !== today) { state.today = today; state.coinToday = 0; }
+  }
+  ['coins', 'stars', 'coinToday'].forEach((key) => {
+    if (!Number.isSafeInteger(state[key]) || state[key] < 0) state[key] = 0;
+  });
+  state.lastTier = normalizeTier(state.lastTier);
+  if (!['mountain', 'nursery', 'off'].includes(state.music)) state.music = 'mountain';
+  refreshDailyQuota();
+  const persist = () => { try { localStorage.setItem(DAY_KEY, JSON.stringify(state)); } catch (_) {} };
+
+  const PETS = {
+    dog: { name: '小黑', sprite: 'avatarDog', fav: 'corn' },
+    cat: { name: '小咪', sprite: 'avatarCat', fav: 'rice' },
+    duck: { name: '小黄', sprite: 'avatarDuck', fav: 'noodle' },
+    rabbit: { name: '小白', sprite: 'avatarRabbit', fav: 'corn' },
+    mengke: { name: '萌可', sprite: 'avatarMengke', fav: 'pudding' }
+  };
+  const DISHES = {
+    corn: { name: '蛤蜊玉米汤', emoji: '🥣', secs: 10, done: '咕嘟咕嘟，热乎乎的蛤蜊玉米汤做好啦！' },
+    rice: { name: '蛋炒饭', emoji: '🍚', secs: 10, done: '香喷喷的蛋炒饭出锅啦！' },
+    noodle: { name: '番茄鸡蛋面', emoji: '🍜', secs: 10, done: '呼噜呼噜，一大碗番茄鸡蛋面来啦！' },
+    pudding: { name: '爱心布丁', emoji: '🍮', secs: 10, done: '甜甜的爱心布丁做好啦！' }
+  };
+  const TOYS = [
+    { id: 'bone', name: '骨头饼干', emoji: '🦴', price: 10 },
+    { id: 'ball', name: '小皮球', emoji: '🎾', price: 15 },
+    { id: 'ribbon', name: '蝴蝶结', emoji: '🎀', price: 20 },
+    { id: 'bear', name: '小熊玩偶', emoji: '🧸', price: 25 },
+    { id: 'kite', name: '小风筝', emoji: '🪁', price: 30 },
+    { id: 'car', name: '小汽车', emoji: '🚗', price: 40 }
+  ];
+  const TIERS = [
+    { name: '热身', max: 10, spread: 2 },
+    { name: '进阶', max: 20, spread: 3 },
+    { name: '挑战', max: 100, spread: 9 }
+  ];
+  const ROUND_TOTAL = 10;
+  let fishState = { tier: 0, round: 0, answer: 0, locked: true, active: false, completed: false, hintOpen: false, a: 0, b: 0, op: '+', roundCoins: 0, roundStars: 0 };
+  let fishEpoch = 0;
+  const fishTimers = new Set();
+  function scheduleFish(fn, delay) {
+    const epoch = fishEpoch;
+    const timer = setTimeout(() => {
+      fishTimers.delete(timer);
+      if (epoch === fishEpoch && fishState.active) fn();
+    }, delay);
+    fishTimers.add(timer);
+    return timer;
+  }
+  function cancelFishCallbacks() {
+    fishEpoch++;
+    fishTimers.forEach((timer) => clearTimeout(timer));
+    fishTimers.clear();
+    clearTimeout(toastTimer);
+    $('toast').classList.remove('show');
+    document.querySelectorAll('.confetti').forEach((p) => p.remove());
+  }
+
+  /* ---------- 声音 ---------- */
+  let actx = null;
+  function beep(freq, dur, type) {
+    if (!state.sound) return;
+    try {
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = type || 'sine'; o.frequency.value = freq;
+      o.connect(g); g.connect(actx.destination);
+      const t = actx.currentTime;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.16, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.start(t); o.stop(t + dur + 0.02);
+    } catch (_) {}
+  }
+  const sfxGood = (schedule = setTimeout) => { beep(660, .16); schedule(() => beep(880, .2), 110); };
+  const sfxBad = () => beep(190, .2, 'triangle');
+  const sfxCoin = () => beep(1040, .12, 'sine');
+  window.__pawSound = { good: sfxGood, bad: sfxBad, coin: sfxCoin, confetti: confetti };
+
+  /* ---------- 背景音乐：许嵩《山水之间》 / 英语儿歌 ---------- */
+  const bgmAudio = $('bgmAudio');
+  bgmAudio.volume = .35;
+  // 《山水之间》是许嵩的版权歌曲，不会随公开源码仓库分发。若本地没有这个音频文件，
+  // 歌曲一栏自动提示并退回浏览器实时合成的「英语儿歌 · 小星星」，不报错、不空白。
+  let mountainMissing = false;
+  const noteMountainMissing = () => {
+    if (mountainMissing) return;
+    mountainMissing = true;
+    if (state.music === 'mountain') { state.music = 'nursery'; persist(); startNursery(); updateMusicUI('本地未放《山水之间》音频，先用「英语儿歌 · 小星星」陪你玩。'); }
+  };
+  bgmAudio.addEventListener('error', () => { if (bgmAudio.getAttribute('src')) noteMountainMissing(); });
+  if (bgmAudio.error) noteMountainMissing();
+  // 42 个音（两句重复的小节各算一次），最后一个音延长为两拍。
+  const NURSERY_BEAT = .62;
+  const NURSERY_NOTES = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392, A4: 440 };
+  const NURSERY_MELODY = [
+    'C4','C4','G4','G4','A4','A4','G4',
+    'F4','F4','E4','E4','D4','D4','C4',
+    'G4','G4','F4','F4','E4','E4','D4',
+    'G4','G4','F4','F4','E4','E4','D4',
+    'C4','C4','G4','G4','A4','A4','G4',
+    'F4','F4','E4','E4','D4','D4','C4'
+  ].map((name, i) => ({ freq: NURSERY_NOTES[name], beats: [6, 13, 20, 27, 34, 41].includes(i) ? 2 : 1 }));
+  let nurseryOn = false, nurseryTimer = null, nurseryNext = 0, nurseryIndex = 0;
+  let nurseryBus = null;
+
+  function playNurseryNote(note, when) {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    const length = note.beats * NURSERY_BEAT;
+    if (!nurseryBus) return;
+    const envelope = actx.createGain();
+    envelope.gain.setValueAtTime(.0001, when);
+    envelope.gain.exponentialRampToValueAtTime(.12, when + .035);
+    envelope.gain.exponentialRampToValueAtTime(.05, when + length * .5);
+    envelope.gain.exponentialRampToValueAtTime(.0001, when + length * .92);
+    envelope.connect(nurseryBus);
+    const main = actx.createOscillator(), bell = actx.createOscillator(), bellGain = actx.createGain();
+    main.type = 'triangle'; main.frequency.value = note.freq;
+    bell.type = 'sine'; bell.frequency.value = note.freq * 2; bellGain.gain.value = .2;
+    main.connect(envelope); bell.connect(bellGain); bellGain.connect(envelope);
+    main.start(when); bell.start(when);
+    main.stop(when + length * .95); bell.stop(when + length * .95);
+  }
+  function scheduleNursery() {
+    if (!nurseryOn) return;
+    if (actx.state === 'suspended') actx.resume();
+    while (nurseryNext < actx.currentTime + .5) {
+      const note = NURSERY_MELODY[nurseryIndex];
+      playNurseryNote(note, nurseryNext);
+      nurseryNext += note.beats * NURSERY_BEAT;
+      nurseryIndex = (nurseryIndex + 1) % NURSERY_MELODY.length;
+    }
+  }
+  function startNursery() {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    stopNursery();
+    nurseryOn = true;
+    nurseryNext = actx.currentTime + .08;
+    nurseryIndex = 0;
+    // 每次重新开始都换一条音频总线，之前排程的尾音随旧总线淡出，不会叠成双声。
+    nurseryBus = actx.createGain();
+    nurseryBus.gain.value = 1;
+    nurseryBus.connect(actx.destination);
+    scheduleNursery();
+    nurseryTimer = setInterval(scheduleNursery, 150);
+  }
+  function stopNursery() {
+    nurseryOn = false;
+    clearInterval(nurseryTimer);
+    nurseryTimer = null;
+    if (nurseryBus && actx) {
+      const old = nurseryBus;
+      old.gain.cancelScheduledValues(actx.currentTime);
+      old.gain.setValueAtTime(0, actx.currentTime);
+      setTimeout(() => old.disconnect(), 1200);
+    }
+    nurseryBus = null;
+  }
+  function updateMusicUI(message) {
+    const labels = { mountain: '正在播放许嵩《山水之间》', nursery: '正在播放英语儿歌 · 小星星' };
+    const notStarted = { mountain: '已选《山水之间》，点 PLAY 开始播放。', nursery: '已选英语儿歌，点 PLAY 开始播放。', off: '音乐关啦，只保留答题音效。' };
+    const playing = state.music === 'mountain' ? !bgmAudio.paused : state.music === 'nursery' ? nurseryOn : false;
+    document.querySelectorAll('.music-option').forEach((b) => {
+      const chosen = b.dataset.music === state.music;
+      b.classList.toggle('active', chosen);
+      b.setAttribute('aria-pressed', chosen ? 'true' : 'false');
+    });
+    $('musicBtn').classList.toggle('on', state.music !== 'off' && playing);
+    $('musicBtn').classList.toggle('is-off', state.music === 'off');
+    $('musicBtn').setAttribute('aria-label', state.music === 'off' ? '背景音乐已关闭，点此切换' : '背景音乐：' + (state.music === 'mountain' ? '山水之间' : '英语儿歌') + '，点此切换');
+    $('musicStatus').textContent = typeof message === 'string' && message ? message : (state.music === 'off' ? notStarted.off : playing ? labels[state.music] : notStarted[state.music]);
+  }
+  function startMusic() {
+    // 先停两套音频，再按当前选择启动；这样重复切换不会叠音，也不会把上一首留在后台。
+    stopNursery();
+    bgmAudio.pause();
+    if (state.music === 'mountain') {
+      stopNursery();
+      bgmAudio.volume = .35;
+      if (mountainMissing) { state.music = 'nursery'; startNursery(); updateMusicUI('本地未放《山水之间》音频，先用「英语儿歌 · 小星星」陪你玩。'); return; }
+      try {
+        const p = bgmAudio.play();
+        if (p && p.catch) p.catch(() => { if (bgmAudio.error) noteMountainMissing(); else updateMusicUI('歌曲还没播放，点一下「山水之间」再试试。'); });
+      } catch (_) { if (bgmAudio.error) noteMountainMissing(); else updateMusicUI('歌曲还没播放，点一下「山水之间」再试试。'); }
+      updateMusicUI();
+    } else if (state.music === 'nursery') {
+      bgmAudio.pause();
+      startNursery();
+      updateMusicUI();
+    } else {
+      stopNursery();
+      bgmAudio.pause();
+      updateMusicUI();
+    }
+  }
+  function closeMusicPanel() {
+    $('musicPanel').classList.remove('open');
+    $('musicBtn').setAttribute('aria-expanded', 'false');
+    $('musicBtn').focus();
+  }
+
+  /* ---------- 屏幕切换 ---------- */
+  const screens = ['cover', 'mapScreen', 'fishScreen', 'kitchenScreen', 'shopScreen', 'treeScreen', 'mengkeScreen', 'parentScreen'];
+  function showScreen(id) {
+    window.PawActors?.clear();
+    if (id !== 'mengkeScreen') window.PawMengkeLifecycle?.leave();
+    if (id !== 'parentScreen') window.PawParentLifecycle?.leave();
+    if (id !== 'kitchenScreen') { closeCookActions(); $('cookOverlay').classList.remove('show'); }
+    if (id !== 'fishScreen' && fishState.active) {
+      cancelFishCallbacks();
+      fishState.active = false;
+      fishState.locked = true;
+      $('fishDone').classList.remove('show');
+      updateTierButtons();
+    }
+    screens.forEach((s) => $(s).classList.toggle('show', s === id));
+    if (id === 'mapScreen') refreshHud();
+    if (id === 'shopScreen') renderShop();
+    if (id === 'treeScreen') renderTree();
+  }
+  function refreshHud() {
+    $('coinMap').textContent = state.coins;
+    $('starMap').textContent = state.stars;
+    $('coinFish').textContent = state.coins;
+    document.querySelectorAll('.coinShow').forEach((el) => (el.textContent = state.coins));
+    if ($('mengkeStars')) $('mengkeStars').textContent = (state.mengke && state.mengke.stars) || 0;
+    if ($('parentStamps')) $('parentStamps').textContent = (state.parent && state.parent.stamps) || 0;
+    $('soundMap').textContent = state.sound ? '🔊' : '🔇';
+  }
+
+  /* ---------- 出题 ---------- */
+  const pick = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+  function newQuestion() {
+    if (!fishState.active || fishState.locked || fishState.completed) return false;
+    cancelFishCallbacks();
+    fishState.tier = normalizeTier(fishState.tier);
+    const t = TIERS[fishState.tier];
+    let a, b, op;
+    if (fishState.tier === 2) {
+      op = Math.random() > .45 ? '+' : '−';
+      if (op === '+') { a = pick(11, 89); b = pick(2, Math.max(2, 90 - a)); }
+      else { a = pick(21, 100); b = pick(2, a - 1); }
+    } else if (fishState.tier === 1) {
+      op = Math.random() > .45 ? '+' : '−';
+      if (op === '+') { a = pick(2, 18); b = pick(1, 20 - a); }
+      else { a = pick(6, 20); b = pick(1, a - 1); }
+    } else {
+      op = Math.random() > .42 ? '+' : '−';
+      if (op === '+') { a = pick(1, 9); b = pick(1, 10 - a); }
+      else { a = pick(3, 10); b = pick(1, a - 1); }
+    }
+    fishState.a = a; fishState.b = b; fishState.op = op;
+    fishState.answer = op === '+' ? a + b : a - b;
+    $('qtext').innerHTML = `${a} ${op} ${b} = <span class="qmark">?</span>`;
+    $('qLevel').textContent = t.name;
+    $('qNo').textContent = fishState.round + 1;
+    $('qGain').textContent = [3, 4, 5][fishState.tier];
+    const dots = $('dots');
+    dots.innerHTML = '';
+    for (let i = 0; i < ROUND_TOTAL; i++) {
+      const d = document.createElement('i');
+      d.className = i < fishState.round ? 'done' : i === fishState.round ? 'cur' : '';
+      dots.appendChild(d);
+    }
+    renderHint();
+    spawnFish();
+  }
+
+  function makeOptions(ans, tier) {
+    tier = normalizeTier(tier);
+    const max = TIERS[tier].max, spread = TIERS[tier].spread;
+    ans = Number.isFinite(ans) ? Math.max(0, Math.min(max, Math.round(ans))) : 0;
+    const opts = new Set([ans]);
+    let guard = 0;
+    while (opts.size < 3 && guard++ < 120) {
+      let delta = pick(1, spread);
+      if (Math.random() < .5) delta = -delta;
+      const cand = ans + delta;
+      if (cand >= 0 && cand <= max) opts.add(cand);
+    }
+    // 随机源反复给出同一值时，仍保证三个合法且互不重复的答案。
+    for (let n = 0; opts.size < 3 && n <= max; n++) opts.add(n);
+    const values = [...opts];
+    for (let i = values.length - 1; i > 0; i--) {
+      const j = pick(0, i);
+      [values[i], values[j]] = [values[j], values[i]];
+    }
+    return values;
+  }
+
+  const FISH_SPRITES = ['assets/fish-orange.png', 'assets/fish-pink.png'];
+
+  function spawnFish() {
+    const water = $('water');
+    water.innerHTML = '';
+    const vals = makeOptions(fishState.answer, fishState.tier);
+    const lanes = [{left:8, top:8}, {left:57, top:34}, {left:18, top:65}];
+    vals.forEach((v, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'fish floating';
+      btn.style.top = lanes[i].top + '%';
+      btn.style.left = lanes[i].left + '%';
+      btn.style.zIndex = i;
+      btn.dataset.value = v;
+      btn.dataset.epoch = fishEpoch;
+      btn.setAttribute('aria-label', `选择答案 ${v}`);
+      // 外观独立随机，不根据答案是否正确分配颜色。
+      const sprite = FISH_SPRITES[pick(0, FISH_SPRITES.length - 1)];
+      btn.innerHTML = `<span class="fi" style="animation-delay:${-i * .6}s"><img src="${sprite}" alt="" draggable="false"><span class="num">${v}</span></span>`;
+      btn.addEventListener('click', () => pickFish(btn, v));
+      water.appendChild(btn);
+    });
+  }
+
+  function hintMarkup(a, b, op, tier) {
+    if (tier !== 2) {
+      const apples = (n, crossed = false) => Array.from({length:n}, () => `<span class="apple${crossed ? ' crossed' : ''}">🍎</span>`).join('');
+      return op === '+' ? apples(a) + ' ＋ ' + apples(b) : apples(a - b) + apples(b, true);
+    }
+    const add = op === '+', sign = add ? '+' : '−';
+    const tens = Math.floor(b / 10) * 10, ones = b % 10;
+    const mid = add ? a + tens : a - tens;
+    const result = add ? a + b : a - b;
+    const steps = [`把 ${b} 拆成 ${tens} 和 ${ones}`];
+    if (tens) steps.push(`${a} ${sign} ${tens} = ${mid}`);
+    if (ones) {
+      const unit = mid % 10;
+      if (add && unit + ones >= 10) {
+        const bridge = 10 - unit, whole = mid + bridge;
+        steps.push(`${mid} + ${bridge} = ${whole}`);
+        if (ones > bridge) steps.push(`${whole} + ${ones - bridge} = ${result}`);
+        steps.push('满十进一');
+      } else if (!add && unit < ones) {
+        if (unit) steps.push(`${mid} − ${unit} = ${mid - unit}`);
+        steps.push(`${mid - unit} − ${ones - unit} = ${result}（借1个十当10个一）`);
+      } else steps.push(`${mid} ${sign} ${ones} = ${result}`);
+    }
+    return `<div style="font-size:14px;font-weight:900;color:#8a6a3a">${steps.join('；')}</div>`;
+  }
+  function renderHint() {
+    const row = $('hintRow');
+    const { a, b, op, tier } = fishState;
+    row.innerHTML = hintMarkup(a, b, op, tier);
+    row.classList.toggle('show', fishState.hintOpen);
+    $('fishTip').hidden = fishState.hintOpen;
+  }
+
+  function pickFish(btn, v) {
+    if (!fishState.active || fishState.locked || fishState.completed || Number(btn.dataset.epoch) !== fishEpoch) return;
+    if (v !== fishState.answer) {
+      btn.classList.add('wrong');
+      sfxBad();
+      window.PawActors?.answer(false);
+      scheduleFish(() => btn.classList.remove('wrong'), 420);
+      flashToast('再想一想～', '#ffb08a');
+      return;
+    }
+    fishState.locked = true;
+    updateTierButtons();
+    refreshDailyQuota();
+    const tier = fishState.tier;
+    const gain = [3, 4, 5][tier];
+    let coinsGained = 0;
+    if (state.coinToday < DAILY_COIN_CAP) {
+      coinsGained = Math.min(gain, DAILY_COIN_CAP - state.coinToday);
+      state.coinToday += coinsGained;
+      state.coins += coinsGained;
+    }
+    state.stars += [1, 2, 3][tier];
+    fishState.roundCoins += coinsGained;
+    fishState.roundStars += [1, 2, 3][tier];
+    persist();
+    refreshHud();
+    btn.classList.remove('floating');
+    btn.classList.add('caught');
+    sfxGood(scheduleFish); sfxCoin();
+    window.PawActors?.answer(true);
+    $('qtext').innerHTML = `${fishState.a} ${fishState.op} ${fishState.b} = <span class="qmark">${fishState.answer}</span>`;
+    if (coinsGained > 0) flashToast(`+${coinsGained} 🪙`, '#ffe06b');
+    else flashToast('今天金币满啦，明天再领～', '#cdefff');
+    confetti(10);
+    fishState.round++;
+    scheduleFish(() => {
+      if (fishState.round >= ROUND_TOTAL) {
+        $('fishDoneText').textContent = `你钓到了 ${ROUND_TOTAL} 条小鱼！本轮获得 ${fishState.roundCoins} 金币、${fishState.roundStars} 颗星星。`;
+        $('fishDone').classList.add('show');
+        fishState.completed = true;
+        updateTierButtons();
+        return;
+      }
+      fishState.locked = false;
+      updateTierButtons();
+      newQuestion();
+    }, 820);
+  }
+
+  let toastTimer = null;
+  function flashToast(text, color) {
+    const t = $('toast');
+    t.textContent = text;
+    t.style.color = color || '#ffe06b';
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 1000);
+  }
+  function confetti(n) {
+    const colors = ['#ff7b7b', '#ffd34e', '#64c9ee', '#8edb9d', '#bf8cff'];
+    for (let i = 0; i < n; i++) {
+      const p = document.createElement('i');
+      p.className = 'confetti';
+      p.style.left = (30 + Math.random() * 40) + 'vw';
+      p.style.background = colors[i % colors.length];
+      p.style.setProperty('--x', ((Math.random() - .5) * 240) + 'px');
+      p.style.animationDelay = (Math.random() * .12) + 's';
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 1300);
+    }
+  }
+
+  /* ---------- 厨房 ---------- */
+  let cookTimer = null, cookCloseTimer = null, cookEpoch = 0, cookServed = false;
+  function closeCookActions() {
+    cookEpoch++; clearTimeout(cookCloseTimer); clearInterval(cookTimer);
+    cookCloseTimer = null; cookTimer = null;
+    window.PawActors?.closeFeed();
+  }
+  // A closed/hidden dialog invalidates completion callbacks, including old food results.
+  new MutationObserver(() => {
+    if (!$('cookOverlay').classList.contains('show')) closeCookActions();
+  }).observe($('cookOverlay'), {attributes:true, attributeFilter:['class']});
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && $('cookOverlay').classList.contains('show')) {
+      closeCookActions(); $('cookOverlay').classList.remove('show');
+    }
+  });
+  function openCook(dishKey) {
+    closeCookActions(); cookServed = false;
+    const epoch = cookEpoch;
+    const dish = DISHES[dishKey];
+    const pot = $('cookPot');
+    pot.innerHTML = `<img src="assets/dish-${dishKey}.png" alt="${dish.name}">`;
+    pot.classList.add('cooking');
+    $('cookTitle').textContent = '正在做饭…';
+    $('cookStatus').textContent = '咕嘟咕嘟…';
+    $('cookFill').style.width = '0%';
+    $('cookFeed').style.display = 'none';
+    $('cookClose').style.display = '';
+    $('cookClose').textContent = '下次再做';
+    $('cookOverlay').classList.add('show');
+    let elapsed = 0;
+    cookTimer = setInterval(() => {
+      if (epoch !== cookEpoch || document.hidden) return;
+      elapsed += 0.1;
+      $('cookFill').style.width = Math.min(100, (elapsed / dish.secs) * 100) + '%';
+      if (elapsed >= dish.secs) {
+        clearInterval(cookTimer); cookTimer = null;
+        pot.classList.remove('cooking');
+        pot.innerHTML = `<img src="assets/dish-${dishKey}.png" alt="${dish.name}">`;
+        $('cookTitle').textContent = '做好啦！';
+        $('cookStatus').textContent = dish.done;
+        $('cookFeed').style.display = 'block';
+        $('cookClose').textContent = '回岛上看看';
+        const pickRow = $('petPick');
+        pickRow.innerHTML = '';
+        const fav = Object.keys(PETS).find((k) => PETS[k].fav === dishKey);
+        const order = fav ? [fav].concat(Object.keys(PETS).filter((k) => k !== fav)) : Object.keys(PETS);
+        order.forEach((k) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'pet-btn';
+          b.innerHTML = `<img class="pet-choice-art" src="assets/pet-${k}.png" alt=""><small>${PETS[k].name}</small>`;
+          b.addEventListener('click', () => { if (epoch === cookEpoch) feedPet(k, dish); });
+          pickRow.appendChild(b);
+        });
+        sfxCoin();
+      }
+    }, 100);
+  }
+  function feedPet(petKey, dish) {
+    if (cookServed || !$('cookOverlay').classList.contains('show') || $('cookFeed').style.display === 'none') return;
+    cookServed = true;
+    const epoch = cookEpoch;
+    const pet = PETS[petKey];
+    state.hearts[petKey] = Math.min(5, (state.hearts[petKey] || 0) + 1);
+    state.gifts[petKey] = state.gifts[petKey] || [];
+    if (state.gifts[petKey].length < 6) state.gifts[petKey].push(dish.emoji);
+    persist();
+    $('cookTitle').textContent = `${pet.name} 吃得好开心！`;
+    $('cookStatus').textContent = `${pet.name} 说：谢谢你！`;
+    $('cookFeed').style.display = 'none';
+    $('cookPot').innerHTML = `<img id="feedActor" src="assets/pet-${petKey}.png" alt="${pet.name}">`;
+    if (petKey === 'dog') window.PawActors?.feed($('feedActor'));
+    sfxGood(); confetti(8);
+    cookCloseTimer = setTimeout(() => {
+      if (epoch === cookEpoch) { closeCookActions(); $('cookOverlay').classList.remove('show'); }
+    }, 1600);
+  }
+
+  /* ---------- 商店 ---------- */
+  function renderShop() {
+    refreshHud();
+    const grid = $('shopGrid');
+    grid.innerHTML = '';
+    TOYS.forEach((toy) => {
+      const owned = state.toyOwned.includes(toy.id);
+      const card = document.createElement('div');
+      card.className = 'toy';
+      card.innerHTML = `<img class="toy-art" src="assets/toy-${toy.id}.png" alt=""><div class="t-name">${toy.name}</div><div class="t-price">🪙 ${toy.price}</div>`;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = owned ? '已拥有' : (state.coins >= toy.price ? '买下' : '金币不够');
+      btn.disabled = owned || state.coins < toy.price;
+      btn.addEventListener('click', () => {
+        if (state.coins < toy.price || state.toyOwned.includes(toy.id)) return;
+        state.coins -= toy.price;
+        state.toyOwned.push(toy.id);
+        state.hearts.dog = Math.min(5, state.hearts.dog + 1);
+        state.gifts.dog = state.gifts.dog || [];
+        if (state.gifts.dog.length < 6) state.gifts.dog.push(toy.emoji);
+        persist(); refreshHud(); renderShop(); sfxGood(); confetti(8);
+        flashToast('小黑收到礼物啦！', '#ffe06b');
+      });
+      card.appendChild(btn);
+      grid.appendChild(card);
+    });
+  }
+
+  /* ---------- 树屋 ---------- */
+  function giftMarkup(gifts) {
+    const all = [...TOYS.map(t=>[t.emoji,'toy-'+t.id,t.name]), ...Object.entries(DISHES).map(([k,d])=>[d.emoji,'dish-'+k,d.name])];
+    return gifts.length ? gifts.map(g=>{const item=all.find(x=>x[0]===g);return item?`<img class="gift-art" src="assets/${item[1]}.png" alt="${item[2]}" title="${item[2]}">`:'<span>礼物</span>'}).join('') : '（还没收到礼物）';
+  }
+  function renderTree() {
+    refreshHud();
+    const wrap = $('treeCards');
+    wrap.innerHTML = '';
+    Object.keys(PETS).forEach((k) => {
+      const pet = PETS[k];
+      const hearts = state.hearts[k] || 0;
+      const card = document.createElement('div');
+      card.className = 'pet-card';
+      card.innerHTML = `<img class="pet-card-art" src="assets/pet-${k}.png" alt="">
+        <div class="pc-info">
+          <div class="pc-name">${pet.name}</div>
+          <div class="pc-hearts">${'❤️'.repeat(hearts)}${'🤍'.repeat(5 - hearts)}</div>
+          <div class="pc-gifts">${giftMarkup(state.gifts[k] || [])}</div>
+        </div>`;
+      wrap.appendChild(card);
+    });
+  }
+
+  /* ---------- 事件 ---------- */
+  $('playBtn').addEventListener('click', () => { beep(660, .1); startMusic(); showScreen('mapScreen'); });
+  const aboutPanel = $('aboutPanel');
+  const openAbout = () => { aboutPanel.classList.add('open'); $('aboutClose').focus(); };
+  const closeAbout = () => { aboutPanel.classList.remove('open'); $('aboutOpen').focus(); };
+  $('aboutOpen').addEventListener('click', openAbout);
+  $('aboutClose').addEventListener('click', closeAbout);
+  aboutPanel.addEventListener('click', (e) => { if (e.target === aboutPanel) closeAbout(); });
+  $('musicBtn').addEventListener('click', () => {
+    const panel = $('musicPanel');
+    const open = !panel.classList.contains('open');
+    panel.classList.toggle('open', open);
+    $('musicBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) { updateMusicUI(); panel.querySelector('.music-option.active')?.focus(); }
+  });
+  document.querySelectorAll('.music-option').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.music = b.dataset.music;
+      persist();
+      startMusic();
+      if (state.music === 'mountain' && !bgmAudio.paused) updateMusicUI('正在播放许嵩《山水之间》。');
+      else if (state.music === 'nursery' && nurseryOn) updateMusicUI('正在播放英语儿歌 · 小星星。');
+      else if (state.music === 'off') updateMusicUI();
+    });
+  });
+  $('musicPanel').addEventListener('click', (e) => { if (e.target === $('musicPanel')) closeMusicPanel(); });
+  $('musicClose').addEventListener('click', closeMusicPanel);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && $('musicPanel').classList.contains('open')) closeMusicPanel();
+    if (e.key === 'Escape' && $('aboutPanel').classList.contains('open')) closeAbout();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { bgmAudio.pause(); if (nurseryOn) { stopNursery(); } }
+    else if (state.music !== 'off') startMusic();
+  });
+  bgmAudio.addEventListener('pause', () => updateMusicUI());
+  bgmAudio.addEventListener('play', () => updateMusicUI());
+  document.querySelectorAll('.place').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const go = btn.dataset.go;
+      if (go === 'fish') { showScreen('fishScreen'); startRound(); }
+      else if (go === 'kitchen') showScreen('kitchenScreen');
+      else if (go === 'shop') showScreen('shopScreen');
+      else if (go === 'tree') showScreen('treeScreen');
+      else if (go === 'mengke') { showScreen('mengkeScreen'); window.PawMengkeLifecycle?.enter(); }
+      else if (go === 'parent') { showScreen('parentScreen'); window.PawParentLifecycle?.enter(); }
+    });
+  });
+  document.querySelectorAll('[data-back]').forEach((btn) => btn.addEventListener('click', () => showScreen('mapScreen')));
+  $('fishBack').addEventListener('click', () => showScreen('mapScreen'));
+  $('soundMap').addEventListener('click', () => { state.sound = !state.sound; persist(); refreshHud(); });
+
+  function updateTierButtons() {
+    document.querySelectorAll('.tier-btn').forEach((b) => {
+      b.classList.toggle('active', Number(b.dataset.tier) === fishState.tier);
+      b.disabled = !fishState.active || fishState.locked || fishState.completed;
+    });
+  }
+  document.querySelectorAll('.tier-btn').forEach((b) => {
+    b.addEventListener('click', () => {
+      if (fishState.locked || fishState.completed) return;
+      fishState.tier = normalizeTier(Number(b.dataset.tier));
+      state.lastTier = fishState.tier;
+      persist();
+      updateTierButtons();
+      newQuestion();
+    });
+  });
+  function startRound() {
+    cancelFishCallbacks();
+    fishState.round = 0; fishState.locked = false; fishState.active = true; fishState.completed = false; fishState.hintOpen = false;
+    fishState.roundCoins = 0; fishState.roundStars = 0;
+    fishState.tier = normalizeTier(state.lastTier);
+    $('fishDone').classList.remove('show');
+    $('hintRow').classList.remove('show');
+    updateTierButtons();
+    newQuestion();
+  }
+  $('hintBtn').addEventListener('click', () => {
+    fishState.hintOpen = !fishState.hintOpen;
+    renderHint();
+  });
+  $('fishDoneBtn').addEventListener('click', () => {
+    fishState.active = false;
+    fishState.locked = true;
+    fishState.completed = true;
+    cancelFishCallbacks();
+    showScreen('mapScreen');
+  });
+  document.querySelectorAll('.dish').forEach((btn) => btn.addEventListener('click', () => openCook(btn.dataset.dish)));
+  $('cookClose').addEventListener('click', () => {
+    clearInterval(cookTimer);
+    $('cookPot').classList.remove('cooking');
+    $('cookOverlay').classList.remove('show');
+  });
+
+  refreshHud();
+  updateMusicUI();
+  showScreen('cover');
+})();
+</script>
+</body>
+</html>

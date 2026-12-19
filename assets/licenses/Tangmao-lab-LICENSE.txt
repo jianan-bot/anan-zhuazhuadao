@@ -1,0 +1,10 @@
+PolyForm Noncommercial License 1.0.0
+https://polyformproject.org/licenses/noncommercial/1.0.0
+
+Required Notice: Copyright (c) 2026 爪爪岛贡献者
+
+The original code and artwork of this project are licensed under the
+PolyForm Noncommercial License 1.0.0 at the URL above. Include the license
+URL or terms and the Required Notice with redistributed copies.
+
+Third-party components retain their respective licenses. See THIRD_PARTY_NOTICES.

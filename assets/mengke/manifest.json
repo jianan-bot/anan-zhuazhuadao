@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "canvas": [
+    900,
+    1600
+  ],
+  "background": "assets/mengke/mengke-valley.png",
+  "stages": [
+    {
+      "n": 0,
+      "name": "爱心萌可",
+      "need": 0,
+      "image": "assets/mengke/mengke-scene-0.png",
+      "badge": "assets/mengke/mengke-stage-0.png",
+      "sceneBox": {
+        "left": 0.24277,
+        "top": 0.43403,
+        "width": 0.24936,
+        "height": 0.1471
+      }
+    },
+    {
+      "n": 1,
+      "name": "金夹萌可",
+      "need": 1,
+      "image": "assets/mengke/mengke-scene-1.png",
+      "badge": "assets/mengke/mengke-stage-1.png",
+      "sceneBox": {
+        "left": 0.2255,
+        "top": 0.41593,
+        "width": 0.28388,
+        "height": 0.16747
+      }
+    },
+    {
+      "n": 2,
+      "name": "羽翼可心",
+      "need": 3,
+      "image": "assets/mengke/mengke-scene-2.png",
+      "badge": "assets/mengke/mengke-stage-2.png",
+      "sceneBox": {
+        "left": 0.20637,
+        "top": 0.39651,
+        "width": 0.34107,
+        "height": 0.18903
+      }
+    },
+    {
+      "n": 3,
+      "name": "甜星可心",
+      "need": 6,
+      "image": "assets/mengke/mengke-scene-3.png",
+      "badge": "assets/mengke/mengke-stage-3.png",
+      "sceneBox": {
+        "left": 0.19023,
+        "top": 0.3806,
+        "width": 0.3719,
+        "height": 0.2072
+      }
+    },
+    {
+      "n": 4,
+      "name": "花冠可心",
+      "need": 10,
+      "image": "assets/mengke/mengke-scene-4.png",
+      "badge": "assets/mengke/mengke-stage-4.png",
+      "sceneBox": {
+        "left": 0.17376,
+        "top": 0.36363,
+        "width": 0.40224,
+        "height": 0.22631
+      }
+    },
+    {
+      "n": 5,
+      "name": "公主可心",
+      "need": 15,
+      "image": "assets/mengke/mengke-scene-5.png",
+      "badge": "assets/mengke/mengke-stage-5.png",
+      "sceneBox": {
+        "left": 0.15827,
+        "top": 0.30149,
+        "width": 0.43079,
+        "height": 0.29046
+      }
+    }
+  ],
+  "note": "Scene and badge share the authored 3D Mengke model. Runtime chooses the matching stage; no SVG or emoji stand-in."
+}

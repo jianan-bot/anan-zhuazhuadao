@@ -1,0 +1,281 @@
+{
+  "checks": [
+    {
+      "name": "cover has about button",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "about panel opens with Tangmao-lab credit, license and PolyForm text",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "about panel names MathDragon MIT and the family cottage",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "about panel closes",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "map now has six places incl parent cottage",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "six map labels do not overlap",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "parent pin positioned from map layout labels",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "parent cottage opens from real map click, art loaded",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "three daily tasks with 我做到啦 buttons",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "stamps start at zero",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "parent tab buttons all clickable",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "child marks task as done -> waiting for parent",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "waiting task button becomes disabled 等确认",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "double activation does not double count",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "grownup tab lists the pending task with confirm and wait",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "parent confirm grants one stamp and marks task done",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "hud stamp pill updates",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "confirmed task cannot be re-confirmed",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "custom task modal opens with input",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "custom task added to today list",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "cannot add empty custom task",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "blank custom task rejected with message",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "wish grid lists real-world rewards with costs",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "unaffordable wishes disabled, affordable enabled",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "redeem wish deducts stamp and marks owned today",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "owned wish button shows 今天已兑换 and disabled",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "same wish cannot be redeemed twice today",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "leaving parent closes modal and returns map",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "parent state persists across leave/return",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "mengke has four modes incl report",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "magic star button visible in quiz when stock >0",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "magic star removes exactly one wrong option and costs one star",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "magic never removes the right answer",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "correct answer shows praise or growth message",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "make-ten mode shows ten-frame and three step lines",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "choices are large buttons within viewport",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "quiz answer grid hidden during split practice",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "wrong split answer does not advance",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "finishing all three make-ten steps shows celebration and 再来一题",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "再来一题 generates a fresh make-ten question at step 0",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "break-ten mode shows ten full frames at step 0",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "break-ten completes with celebration",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "report opens as overlay with today modes, resolution bars, 7-day checkin and mistake book",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "report counts today split practices",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "closing report resumes a quiz round",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "round completion grants a family cottage stamp",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "round card shows star row",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "parent cottage no overflow 320",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "parent tabs reachable 320",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "make-ten fits viewport 320",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "parent cottage no overflow 430",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "parent tabs reachable 430",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "make-ten fits viewport 430",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "no multiplication or division in any new question text",
+      "passed": true,
+      "value": true
+    }
+  ],
+  "errors": [],
+  "browser": "Installed Google Chrome, headless, isolated temporary profile",
+  "sizes": [
+    "390x844",
+    "320x568",
+    "430x932"
+  ]
+}

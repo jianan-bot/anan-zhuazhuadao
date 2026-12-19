@@ -1,0 +1,52 @@
+# 爪爪岛
+
+**公开版 v0.9.0 · 亲子编程学习示例**
+
+本项目分享源码的目的仅为学习、研究与技术交流。当前版本只提供源代码，不提供成品游戏、在线试玩或运营服务。使用者需自行搭建开发环境、安装依赖并从源码编译运行。根目录的 `index.html` 是 Vite 开发入口，双击无法直接运行游戏。
+
+《爪爪岛》用 JavaScript 和 Three.js 构建了一个 3D 海岛。家长和孩子可以一起看看钓鱼时的算术题是怎样生成的，再试着调整题目难度，用测试验证修改。
+
+## 项目声明
+
+- **原创内容与商业授权**　本项目的原创代码和美术素材（包括角色造型与图标）采用 [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) 非商业许可，相关权利归各自权利人所有。未经授权，禁止商业使用。如需商业合作，请事先联系相关权利人取得单独授权。
+- **社区参与**　欢迎 Fork 项目，在许可范围内进行非商业二次开发，也欢迎通过 Issue 反馈问题、通过 Pull Request 提交改进。
+- **版本标识**　发布修改版时，请清楚标明“非官方版本”及维护者。不得冒充《爪爪岛》官方发布，也不得利用项目名称、角色或图标暗示已获得官方认可或背书。
+- **使用责任**　本项目按现状提供。在适用法律允许的范围内，使用者自行承担因 Fork、修改、编译、部署、传播或其他二次使用而产生的风险及相应责任。
+
+## 源码导读
+
+可以先从 [算术出题逻辑](./src/math.js) 和 [对应测试](./test/math.test.js) 入手，再看 [游戏状态与奖励](./src/game.js) 如何处理答题结果。
+
+| 学习主题 | 相关文件 |
+| --- | --- |
+| 场景渲染与交互 | [world.js](./src/world.js)、[main.js](./src/main.js) |
+| 昵称与标题 | [profile.js](./src/profile.js)、[title.js](./src/title.js) |
+| 角色外观与模型 | [avatar.js](./src/avatar.js)、[avatarEditor.js](./src/avatarEditor.js)、[characters.js](./src/characters.js) |
+| 家长设置与每日计时 | [parents.js](./src/parents.js)、[playLimit.js](./src/playLimit.js) |
+| 图标与应用清单 | [public 目录](./public/) |
+
+## 本地开发与测试
+
+使用 Node.js 22.12+ 和 npm。在含有 `package.json` 的目录安装依赖并运行测试。
+
+```sh
+npm ci
+npm test
+```
+
+调试场景或界面时，可用 `npm run dev` 启动本地开发服务器。进度、家长设置和计时数据保存在浏览器本地。请使用测试数据，分享代码或反馈问题时请勿附带个人存档、密码或密钥。
+
+## 贡献者
+
+- [@ball-17](https://github.com/ball-17)：修复 iPad 横屏后游戏画面可能变形的问题（[PR #1](https://github.com/spw945-netizen/Tangmao-lab/pull/1)，已合入原版）。
+- [@snowdream1985](https://github.com/snowdream1985)：贡献小学一至六年级分学期题库（[PR #2](https://github.com/spw945-netizen/Tangmao-lab/pull/2)，收录至独立 Mod，未合入原版）。
+
+## 社区 Mod
+
+- [年级题库 Mod：功能、运行与存档说明](https://github.com/spw945-netizen/Tangmao-lab/blob/mod/grade-question-bank/MOD.md)
+
+## 许可与再分发
+
+上述说明用于介绍项目，具体授权范围以 [许可原文](https://polyformproject.org/licenses/noncommercial/1.0.0) 为准。再分发源码或修改版时，请附上许可原文或链接，并保留 [LICENSE](./LICENSE) 中的 `Required Notice` 和适用的第三方许可声明。
+
+第三方组件遵循各自的许可。Three.js 采用 MIT 许可，详见 [THIRD_PARTY_NOTICES](./THIRD_PARTY_NOTICES)。

@@ -1,0 +1,331 @@
+{
+  "checks": [
+    {
+      "name": "cover visible",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "song loads and waits for play",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "song starts after PLAY",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "music panel fit",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "nursery replaces song",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "nursery keeps scheduling notes",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "off stops both",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "song can play again",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "repeated nursery choice schedules notes and pauses song (not an overlap audio measurement)",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "choice persists without autoplay",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "saved nursery starts on PLAY",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "tier 0",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "tier 1",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "tier 2",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "wrong stays on first question",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "10 question completion",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "six toys",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "purchase recorded",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "five pets for feeding",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "feeding persisted",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "five pet cards",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "music panel fits and no overflow 320",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "no horizontal overflow kitchen 320",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "no horizontal overflow shop 320",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "no horizontal overflow tree 320",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "no horizontal overflow fish 320",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "music panel fits and no overflow 430",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "no horizontal overflow kitchen 430",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "no horizontal overflow shop 430",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "no horizontal overflow tree 430",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "no horizontal overflow fish 430",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "mengke opens from real map click",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "three large answer pearls",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "mengke hero no overlap answer hit",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "mengke default arithmetic within 10 without multiplication",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "mengke hint button is clickable and not behind anything",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "mengke music button does not cover coin pill",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "wrong opens step-by-step explanation",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "wrong does not advance or award",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "explanation next step really changes",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "explanation closes and returns to same question",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "wrong kept in review book",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "redo wrongs control visible",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "correct removes mastered question from review",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "next question follows correct",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "three corrects grow Mengke and use stage-specific 3D overlay",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "Mengke counted once and shared star total updated",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "hint shows explanation and close returns without losing progress",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "ten correct answers show end-of-round reward card",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "another round starts from reward card",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "twenty tier active and arithmetic valid",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "duplicate correct click advances once",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "reduced motion leaves Mengke scene usable",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "leave Mengke clears active session",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "six map labels incl Mengke and Parent do not overlap",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "Mengke progress persists after leaving and returning",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "Mengke three sizes no overflow 320",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "Mengke controls within viewport 320",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "Mengke three sizes no overflow 390",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "Mengke controls within viewport 390",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "Mengke three sizes no overflow 430",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "Mengke controls within viewport 430",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "loaded images",
+      "passed": true,
+      "value": true
+    },
+    {
+      "name": "no runtime exceptions",
+      "passed": true,
+      "value": true
+    }
+  ],
+  "errors": [],
+  "browser": "Installed Google Chrome, headless, isolated temporary profile",
+  "sizes": [
+    "390x844",
+    "320x568",
+    "430x932"
+  ]
+}

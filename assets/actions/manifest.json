@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "canvas": [
+    450,
+    800
+  ],
+  "camera": {
+    "location": [
+      2,
+      -15,
+      11
+    ],
+    "target": [
+      0,
+      -1.15,
+      0.6
+    ],
+    "ortho": 15.6
+  },
+  "fps": 8,
+  "characters": {
+    "anan": {
+      "idle": [
+        "assets/actions/anan-idle-00.png",
+        "assets/actions/anan-idle-01.png",
+        "assets/actions/anan-idle-02.png",
+        "assets/actions/anan-idle-03.png",
+        "assets/actions/anan-idle-04.png",
+        "assets/actions/anan-idle-05.png",
+        "assets/actions/anan-idle-06.png",
+        "assets/actions/anan-idle-07.png"
+      ],
+      "wave": [
+        "assets/actions/anan-wave-00.png",
+        "assets/actions/anan-wave-01.png",
+        "assets/actions/anan-wave-02.png",
+        "assets/actions/anan-wave-03.png",
+        "assets/actions/anan-wave-04.png",
+        "assets/actions/anan-wave-05.png",
+        "assets/actions/anan-wave-06.png",
+        "assets/actions/anan-wave-07.png"
+      ],
+      "happy": [
+        "assets/actions/anan-happy-00.png",
+        "assets/actions/anan-happy-01.png",
+        "assets/actions/anan-happy-02.png",
+        "assets/actions/anan-happy-03.png",
+        "assets/actions/anan-happy-04.png",
+        "assets/actions/anan-happy-05.png",
+        "assets/actions/anan-happy-06.png",
+        "assets/actions/anan-happy-07.png"
+      ],
+      "gentle": [
+        "assets/actions/anan-gentle-00.png",
+        "assets/actions/anan-gentle-01.png",
+        "assets/actions/anan-gentle-02.png",
+        "assets/actions/anan-gentle-03.png",
+        "assets/actions/anan-gentle-04.png",
+        "assets/actions/anan-gentle-05.png",
+        "assets/actions/anan-gentle-06.png",
+        "assets/actions/anan-gentle-07.png"
+      ]
+    },
+    "dog": {
+      "idle": [
+        "assets/actions/dog-idle-00.png",
+        "assets/actions/dog-idle-01.png",
+        "assets/actions/dog-idle-02.png",
+        "assets/actions/dog-idle-03.png",
+        "assets/actions/dog-idle-04.png",
+        "assets/actions/dog-idle-05.png",
+        "assets/actions/dog-idle-06.png",
+        "assets/actions/dog-idle-07.png"
+      ],
+      "wag": [
+        "assets/actions/dog-wag-00.png",
+        "assets/actions/dog-wag-01.png",
+        "assets/actions/dog-wag-02.png",
+        "assets/actions/dog-wag-03.png",
+        "assets/actions/dog-wag-04.png",
+        "assets/actions/dog-wag-05.png",
+        "assets/actions/dog-wag-06.png",
+        "assets/actions/dog-wag-07.png"
+      ],
+      "walk": [
+        "assets/actions/dog-walk-00.png",
+        "assets/actions/dog-walk-01.png",
+        "assets/actions/dog-walk-02.png",
+        "assets/actions/dog-walk-03.png",
+        "assets/actions/dog-walk-04.png",
+        "assets/actions/dog-walk-05.png",
+        "assets/actions/dog-walk-06.png",
+        "assets/actions/dog-walk-07.png"
+      ],
+      "feed": [
+        "assets/actions/dog-feed-00.png",
+        "assets/actions/dog-feed-01.png",
+        "assets/actions/dog-feed-02.png",
+        "assets/actions/dog-feed-03.png",
+        "assets/actions/dog-feed-04.png",
+        "assets/actions/dog-feed-05.png",
+        "assets/actions/dog-feed-06.png",
+        "assets/actions/dog-feed-07.png"
+      ]
+    }
+  },
+  "background": "assets/actions/dock-clean.png",
+  "foreground": "assets/actions/dock-front.png"
+}
