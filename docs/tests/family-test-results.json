@@ -1,22 +1,12 @@
 {
   "checks": [
     {
-      "name": "cover has about button",
+      "name": "cover has play button and no about panel",
       "passed": true,
       "value": true
     },
     {
-      "name": "about panel opens with Tangmao-lab credit, license and PolyForm text",
-      "passed": true,
-      "value": true
-    },
-    {
-      "name": "about panel names MathDragon MIT and the family cottage",
-      "passed": true,
-      "value": true
-    },
-    {
-      "name": "about panel closes",
+      "name": "cover has no leftover about text",
       "passed": true,
       "value": true
     },

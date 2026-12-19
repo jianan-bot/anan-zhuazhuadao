@@ -96,22 +96,6 @@
 }
 @media(prefers-reduced-motion:reduce){.mengke-map-pin,.mengke-stage.bounce>img,.mk-choice.right,.mk-choice.wrong{animation:none!important}}
 
-/* ===== 家长致谢与公开版说明 ===== */
-.about-link{margin-top:2px;padding:6px 14px;border-radius:16px;background:rgba(255,248,232,.88);border:2px solid #fff;color:#7a5a2e;font-weight:900;font-size:12px;box-shadow:0 3px 0 #cda56d}
-.about-link:active{transform:translateY(2px);box-shadow:0 1px 0 #cda56d}
-.about-panel{position:absolute;inset:0;z-index:120;background:rgba(23,44,50,.55);display:none;align-items:center;justify-content:center;padding:14px}
-.about-panel.open{display:flex}
-.about-card{width:100%;max-width:430px;max-height:92%;overflow:auto;background:#fff8e8;border:4px solid #fff;border-radius:26px;box-shadow:0 12px 34px #142f4150;padding:16px 16px 18px}
-.about-card h2{margin:0 0 8px;font-size:21px;color:#6a4a22}
-.about-body{text-align:left}
-.about-lead{font-weight:900;color:#8a6a3a;font-size:13px;margin:0 0 10px}
-.about-body section{margin:10px 0 0;padding-top:8px;border-top:2px dashed #ead8b4}
-.about-body h3{margin:0 0 5px;font-size:15px;color:#6b4320}
-.about-body p{margin:4px 0;font-size:12px;line-height:1.65;color:#715c42;font-weight:700}
-.about-body blockquote{margin:0 0 8px;padding:10px 12px;background:#fff;border-left:4px solid #f3bd5c;border-radius:8px;font-size:12.5px;line-height:1.7;color:#5d4a35;font-weight:700}
-.about-body blockquote span{display:inline-block;margin-top:3px;color:#9b7a4c;font-weight:900}
-.about-card>button{display:block;margin:12px auto 0}
-
 /* ===== 萌可乐园：玩法切换 / 凑十破十 / 魔法 / 小报告 ===== */
 .mk-modes{display:flex;gap:5px;flex-wrap:nowrap;justify-content:center;margin-top:1px}
 .mk-mode{padding:4px 10px;border-radius:13px;background:#fff6f1ee;border:2px solid #fff;color:#996078;font-weight:900;font-size:11px;box-shadow:0 2px 0 #e0b6c8;white-space:nowrap}
@@ -254,5 +238,3 @@
 .mk-done{max-height:calc(100% - 8px);overflow:auto;padding:16px 14px}
 .mk-done .mk-done-stars small{line-height:1.4}
 
-.about-tag{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:9px;background:#ffe9b8;color:#8a5a16;font-size:10.5px;font-weight:900;vertical-align:middle}
-.about-body p b{color:#5b3d1c}

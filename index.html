@@ -172,7 +172,6 @@
       <div class="play-wrap">
         <button class="play-btn" id="playBtn" type="button"><span class="play-tri">▶</span>PLAY</button>
         <div class="cover-tip">小黑、小咪和萌可都在等你哦！</div>
-        <button class="about-link" id="aboutOpen" type="button" aria-haspopup="dialog" aria-controls="aboutPanel">📖 关于安安的爪爪岛与致谢</button>
       </div>
     </div>
   </section>
@@ -289,42 +288,6 @@
       <div class="tree-note">🐾 答对一题就有金币，金币可以买玩具送给小动物。爱心萌可最爱吃爱心布丁啦！在树屋陪朋友读书、分享礼物吧。</div>
     </div>
   </section>
-
-  <!-- 关于《爪爪岛》公开版与致谢（含原作者猫的公开说明） -->
-  <div class="about-panel" id="aboutPanel" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
-    <div class="about-card">
-      <h2 id="aboutTitle">📖 关于安安的爪爪岛与致谢</h2>
-      <div class="about-body">
-        <p class="about-lead">这是<b>迦南（jianan-bot）</b>给女儿安安做的一座小岛，是站在两位创作者的肩上搭建的。</p>
-        <section>
-          <h3>🏝️ 安安的爪爪岛 · 迦南 出品</h3>
-          <p>为 5 岁的安安做的<b>幼小衔接数学小游戏</b>：平常贪玩坐不住，就让她一边玩一边学。加减法、凑十破十、小厨房、小商店、钓鱼码头、爱心萌可成长，还有「家长小屋」把现实里的小任务（刷牙、收玩具、读绘本）换成印章和小愿望。玩法以 10 以内、20 以内加减为主，有一档 100 以内挑战，不含乘除法。</p>
-          <p>本版源码与更新：<b>github.com/jianan-bot/anan-zhuazhuadao</b> <span class="about-tag">Fork 自猫的 Tangmao-lab</span></p>
-        </section>
-        <section>
-          <h3>🐾 《爪爪岛》· 猫（Tangmao-lab）</h3>
-          <blockquote>
-            「嘿，大家好，这里是猫。🐾<br>
-            《爪爪岛》的公开版源码已经整理好了，GitHub 仓库名称：<b>Tangmao-lab</b>，欢迎大家下载、学习、交流和二次创作，给自己的孩子打造一座独属于他们的小岛。<br>
-            ⚠️ 项目采用非商业许可，未经授权不得用于任何商业用途，请尊重原创。<br>
-            《爪爪岛》会是一个长期更新的项目。未来还会有新的宠物、新的故事、新的世界，以及更多有趣的学习方式。也欢迎大家在评论区许愿，说不定下一次更新，就有你的想法。<br>
-            她长大一点，我就把这个世界再做大一点。🌏」<br>
-            <span>—— 猫</span>
-          </blockquote>
-          <p>《爪爪岛》公开版源码仓库：<b>github.com/spw945-netizen/Tangmao-lab</b>（公开版 v0.9.0，commit <b>05f879f9</b>）。原项目原创代码与美术采用 <b>PolyForm Noncommercial 1.0.0</b> 非商业许可；本应用是按自家孩子喜好重做的「安安的爪爪岛」，属<b>非官方衍生版本</b>，与原作者无隶属或背书关系，也不用于任何商业用途。许可原文与第三方声明已随本游戏保存在 <b>assets/licenses/Tangmao-lab-LICENSE.txt</b> 与 <b>assets/licenses/Tangmao-lab-THIRD_PARTY_NOTICES.txt</b>。</p>
-        </section>
-        <section>
-          <h3>🐉 MathDragon Evolution · Moshow 郑锴</h3>
-          <p>萌可乐园的加减法出题、错题「凑十法 / 破十法 / 拆数法」讲解、每日打卡与成长星的思路改编自 <b>github.com/moshowgame/mathdragon-evolution</b>（commit 71be7db4，MIT License）。本项目只接入适合 6 岁的加减法内容，不含原项目的乘法、除法和方程，也未搬用其小火龙图形与 SVG。</p>
-        </section>
-        <section>
-          <h3>✨ 本版本的再创作</h3>
-          <p>三维场景、爱心萌可造型、人物与动作、家长小屋场景与人物、凑十破十动手练等均为本版本重新制作，原项目与 MathDragon 的图形素材均未搬用。愿你在这座小岛上，一边玩一边长大。</p>
-        </section>
-      </div>
-      <button class="btn-main" id="aboutClose" type="button">回去玩啦</button>
-    </div>
-  </div>
 
   <!-- 萌可乐园：加减法成长 / 凑十破十讲解 -->
   <section id="mengkeScreen" class="screen" aria-label="萌可乐园">
@@ -1035,12 +998,6 @@
 
   /* ---------- 事件 ---------- */
   $('playBtn').addEventListener('click', () => { beep(660, .1); startMusic(); showScreen('mapScreen'); });
-  const aboutPanel = $('aboutPanel');
-  const openAbout = () => { aboutPanel.classList.add('open'); $('aboutClose').focus(); };
-  const closeAbout = () => { aboutPanel.classList.remove('open'); $('aboutOpen').focus(); };
-  $('aboutOpen').addEventListener('click', openAbout);
-  $('aboutClose').addEventListener('click', closeAbout);
-  aboutPanel.addEventListener('click', (e) => { if (e.target === aboutPanel) closeAbout(); });
   $('musicBtn').addEventListener('click', () => {
     const panel = $('musicPanel');
     const open = !panel.classList.contains('open');
@@ -1062,7 +1019,6 @@
   $('musicClose').addEventListener('click', closeMusicPanel);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && $('musicPanel').classList.contains('open')) closeMusicPanel();
-    if (e.key === 'Escape' && $('aboutPanel').classList.contains('open')) closeAbout();
   });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { bgmAudio.pause(); if (nurseryOn) { stopNursery(); } }

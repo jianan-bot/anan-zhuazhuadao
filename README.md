@@ -102,7 +102,7 @@ docs/                 README 用截图与测试报告
 | `art/test_chrome.py` | 基线 33 项：封面、地图、钓鱼、厨房、商店、树屋、音乐与存档 | 33 / 33 ✅ |
 | `art/test_gait.py` | 步态 86 项：换帧、完整回位、减少动态、重复点按、切屏清理 | 86 / 86 ✅ |
 | `art/test_mengke.py` | 萌可乐园 64 项：六阶成长、答一答、错题讲解、结算、10/20 以内 | 64 / 64 ✅ |
-| `art/test_family.py` | 家庭乐园 54 项：关于面板、六个地图入口不重叠、家长小屋任务/确认/心愿、凑十破十、魔法星、小报告、320/390/430 三档视口 | 54 / 54 ✅ |
+| `art/test_family.py` | 家庭乐园 52 项：六个地图入口不重叠、家长小屋任务/确认/心愿、凑十破十、魔法星、小报告、320/390/430 三档视口 | 54 / 54 ✅ |
 
 合计 **237 / 237 通过**，四份结果 JSON 在 [`docs/tests/`](docs/tests/)。运行需要：Python 3（`websockets`、`Pillow`）、已安装的 Google Chrome。测试不读取任何浏览器凭据。
 
@@ -111,7 +111,7 @@ docs/                 README 用截图与测试报告
 - **猫（[Tangmao-lab](https://github.com/spw945-netizen/Tangmao-lab)）**：原始「爪爪岛」的玩法、代码与美术。公开版 v0.9.0（commit `05f879f9`），采用 **PolyForm Noncommercial 1.0.0** 非商业许可。许可原文见 [`LICENSE`](LICENSE) 与 [`assets/licenses/Tangmao-lab-LICENSE.txt`](assets/licenses/Tangmao-lab-LICENSE.txt)，第三方声明见 [`assets/licenses/Tangmao-lab-THIRD_PARTY_NOTICES.txt`](assets/licenses/Tangmao-lab-THIRD_PARTY_NOTICES.txt)，原 README 见 [`assets/licenses/Tangmao-lab-README.md`](assets/licenses/Tangmao-lab-README.md)。原作还有 @ball-17、@snowdream1985 的贡献。
 - **MathDragon Evolution（Moshow 郑锴）**：[moshowgame/mathdragon-evolution](https://github.com/moshowgame/mathdragon-evolution)，commit `71be7db4`，**MIT License**。萌可乐园的加减法出题、错题「凑十法 / 破十法 / 拆数法」讲解、每日打卡与成长星思路改编自此。本项目只接入适合 5–6 岁的加减法内容，不含原项目的乘法、除法和方程，也未搬用其图形/SVG。许可原文见 [`assets/mengke/LICENSE-MathDragon.txt`](assets/mengke/LICENSE-MathDragon.txt)。
 - **《山水之间》**：许嵩的版权歌曲，**不随本仓库分发**，也不主张任何授权；线上版中把它作为可选的本地背景音乐使用。没有该文件时游戏自动用浏览器合成的「小星星」旋律代替。若要公开传播线上版本，请把它移除或换成你有权使用的音乐。
-- **本版本再创作（迦南 / @jianan-bot）**：三维场景与家具、爱心萌可六阶造型、安安与小黑等角色的动作帧、家长小屋场景与两位 NPC、凑十/破十十格阵互动、魔法星、小报告、关于与致谢面板，均为本版本重新制作。使用同一份 **PolyForm Noncommercial 1.0.0** 许可，版权声明见 `LICENSE` 顶部 Required Notice。
+- **本版本再创作（迦南 / @jianan-bot）**：三维场景与家具、爱心萌可六阶造型、安安与小黑等角色的动作帧、家长小屋场景与两位 NPC、凑十/破十十格阵互动、魔法星、小报告，均为本版本重新制作。使用同一份 **PolyForm Noncommercial 1.0.0** 许可，版权声明见 `LICENSE` 顶部 Required Notice。
 
 ## 给安安，也给所有贪玩的小孩
 

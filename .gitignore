@@ -29,3 +29,8 @@
 环境精修前后对照.jpg
 视频参考与本轮对照.jpg
 视频参考与精修交付对照.jpg
+
+# macOS resource forks
+._*
+.DS_Store
+__sender.html

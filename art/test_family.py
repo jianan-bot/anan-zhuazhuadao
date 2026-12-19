@@ -93,14 +93,9 @@ async def main():
         await call('Page.navigate', dict(url=f'http://127.0.0.1:{server.server_port}/index.html'))
         await asyncio.sleep(2.2)
 
-        # ---------- 关于 / 致谢面板 ----------
-        await check('cover has about button', "document.querySelector('.screen.show').id==='cover' && !document.querySelector('#aboutOpen').hidden")
-        await click('#aboutOpen'); await asyncio.sleep(.2)
-        await check('about panel opens with Tangmao-lab credit, license and PolyForm text', "document.querySelector('#aboutPanel').classList.contains('open') && /Tangmao-lab/.test(document.querySelector('#aboutPanel').textContent) && /PolyForm Noncommercial/.test(document.querySelector('#aboutPanel').textContent) && /迦南/.test(document.querySelector('#aboutPanel').textContent) && /jianan-bot\\/anan-zhuazhuadao/.test(document.querySelector('#aboutPanel').textContent)")
-        await check('about panel names MathDragon MIT and the family cottage', "/MathDragon/.test(document.querySelector('#aboutPanel').textContent) && /MIT/.test(document.querySelector('#aboutPanel').textContent)")
-        await shot('家庭版-关于与致谢')
-        await click('#aboutClose'); await asyncio.sleep(.2)
-        await check('about panel closes', "!document.querySelector('#aboutPanel').classList.contains('open')")
+        # ---------- 封面：关于面板已移除，直接 PLAY ----------
+        await check('cover has play button and no about panel', "document.querySelector('.screen.show').id==='cover' && !!document.querySelector('#playBtn') && !document.querySelector('#aboutOpen') && !document.querySelector('#aboutPanel')")
+        await check('cover has no leftover about text', "!/关于.*致谢/.test(document.querySelector('#cover').textContent)")
 
         # ---------- 地图：多出家长小屋入口，六个标签互不重叠 ----------
         await click('#playBtn'); await asyncio.sleep(.6)

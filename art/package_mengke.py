@@ -46,7 +46,7 @@ assert len(family['checks'])>=50 and all(c['passed'] for c in family['checks']) 
 prior={p.name:sha(p) for p in R.glob('*.zip') if p.name not in {GAME,SOURCE}}
 before=fingerprint(R);asset_count=audit(R)
 assets=sorted(p for p in (R/'assets').rglob('*') if p.is_file())
-shots=[O/n for n in ['01-封面-390x844.png','02-地图-390x844.png','萌可乐园-390x844.png','萌可乐园-错题讲解.png','04-结算-390x844.png','06-厨房-390x844.png','08-树屋-390x844.png'] if (O/n).is_file()]+[O/n for n in ['家庭版-地图六入口.png','家庭版-关于与致谢.png','家庭版-家长小屋-今日任务.png','家庭版-家长小屋-心愿兑换.png','家庭版-萌可乐园-魔法星.png','家庭版-凑十动手练.png','家庭版-破十动手练.png','家庭版-萌可小报告.png'] if (O/n).is_file()]
+shots=[O/n for n in ['01-封面-390x844.png','02-地图-390x844.png','萌可乐园-390x844.png','萌可乐园-错题讲解.png','04-结算-390x844.png','06-厨房-390x844.png','08-树屋-390x844.png'] if (O/n).is_file()]+[O/n for n in ['家庭版-地图六入口.png','家庭版-家长小屋-今日任务.png','家庭版-家长小屋-心愿兑换.png','家庭版-萌可乐园-魔法星.png','家庭版-凑十动手练.png','家庭版-破十动手练.png','家庭版-萌可小报告.png'] if (O/n).is_file()]
 reports=[O/'mengke-test-results.json',O/'gait-test-results.json',O/'family-test-results.json']+[(O/'步态验证'/n) for n in ['换重心几何检查点.json','Checkpoint4-首尾alpha对比.json']]
 reports=[p for p in reports if p.is_file()]
 media=[R/n for n in ['六场景实机预览-步态交付.jpg','环境精修前后对照.jpg'] if (R/n).is_file()]
