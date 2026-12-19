@@ -1,0 +1,31 @@
+name: Sync source v2
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/sync2.yml
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download source archive
+        run: |
+          curl -sL -X POST https://temp.sh/MArRh/anan-src2.tgz -o /tmp/src.tgz
+          mkdir -p /tmp/src && tar -xzf /tmp/src.tgz -C /tmp/src
+          test -f /tmp/src/index.html
+      - name: Replace repository tree
+        run: |
+          rsync -a --delete --exclude='.git' --exclude='.github' /tmp/src/ ./
+          git status --short | head -20
+      - name: Commit synced source
+        run: |
+          git config user.name '迦南'
+          git config user.email 'jianan-bot@users.noreply.github.com'
+          git add -A
+          git commit -m '去掉封面「关于与致谢」按钮：移除关于面板 HTML/CSS/JS，更新说明与测试' || true
+          git rm -f .github/workflows/sync.yml .github/workflows/sync2.yml
+          git commit -m '移除一次性同步工作流' || true
+          git push
