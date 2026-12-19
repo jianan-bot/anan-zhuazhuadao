@@ -1,0 +1,34 @@
+name: Import project source
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/import.yml
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download source archive
+        run: |
+          curl -sL -X POST https://temp.sh/JbLsw/anan-src.tgz -o /tmp/src.tgz
+          mkdir -p /tmp/src && tar -xzf /tmp/src.tgz -C /tmp/src
+          ls /tmp/src | head
+      - name: Copy into repository
+        run: |
+          rsync -a --exclude='.github' /tmp/src/ ./
+          git status --short | head -20
+      - name: Commit imported source
+        run: |
+          git config user.name '迦南'
+          git config user.email 'jianan-bot@users.noreply.github.com'
+          git add -A
+          git commit -m '导入 安安的爪爪岛（迦南版）源码' || true
+          git push
+      - name: Remove one-time workflow
+        run: |
+          git rm -f .github/workflows/import.yml
+          git commit -m '移除一次性导入工作流' || true
+          git push
